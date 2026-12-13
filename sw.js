@@ -1,7 +1,7 @@
 // Offline support for Nói Mỗi Ngày.
 // App files: network first (so updates arrive), cached copy when offline.
 // Google Fonts: cached after first load. Claude API calls are never cached.
-const CACHE = 'noi-moi-ngay-v1';
+const CACHE = 'noi-moi-ngay-v2';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {

@@ -198,6 +198,11 @@ html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{padding-top:env(safe-area-inset-top,0px)}
 [hidden]{display:none!important}
 img{max-width:100%}
+.free-ai{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-decoration:none;color:var(--accent-ink);background:var(--accent);border-radius:14px;padding:12px 16px}
+.free-ai-t{font-weight:700;font-size:16px}
+.free-ai-s{grid-column:1;font-size:12.5px;opacity:.9}
+.free-ai-go{grid-column:2;grid-row:1 / span 2;font-size:22px;font-weight:700}
+.note a{color:inherit}
 .keyrow{display:flex;gap:8px;flex-wrap:wrap}
 .keyrow input{flex:1;min-width:200px}
 .ok-text{color:var(--good);font-weight:600}
@@ -224,6 +229,11 @@ img{max-width:100%}
       <h2>Hôm nay bạn muốn nói về chủ đề gì?</h2>
       <p class="lede" id="topics-lede">Mỗi chủ đề có một người bạn nói chuyện riêng, một nhiệm vụ và 12 từ vựng cần dùng. Bạn dùng từ nào trong câu nói thì từ đó được đánh dấu xanh.</p>
     </div>
+    <a class="free-ai" href="https://claude.ai/artifact/6FLfJHtmZ7i77qMLBvaKgZ" target="_blank" rel="noopener">
+      <span class="free-ai-t">Trò chuyện với AI miễn phí qua Claude</span>
+      <span class="free-ai-s">Mở bản app trong Claude, dùng lượt trong gói Claude của bạn. Cần đăng nhập claude.ai một lần.</span>
+      <span class="free-ai-go" aria-hidden="true">→</span>
+    </a>
     <input type="text" id="t-search" placeholder="Tìm chủ đề hoặc từ vựng, ví dụ: hoá đơn, deadline…" autocomplete="off">
     <div class="cats" id="cats"></div>
     <div class="grid" id="topic-grid"></div>
@@ -257,7 +267,7 @@ img{max-width:100%}
       <label class="fld">Đọc to câu trả lời<select id="auto-sel"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
       <label class="fld">Dừng nói thì tự gửi<select id="autosend-sel"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
     </div>
-    <div class="note warn" id="ai-off" hidden>Để trò chuyện với AI, hãy nhập API key trong tab <b>Cài đặt</b>. Bạn vẫn dùng được phần Phát âm và Từ vựng mà không cần key.</div>
+    <div class="note warn" id="ai-off" hidden>Bản này cần API key để trò chuyện với AI. Muốn dùng miễn phí, hãy <a href="https://claude.ai/artifact/6FLfJHtmZ7i77qMLBvaKgZ" target="_blank" rel="noopener"><b>mở bản trong Claude</b></a>. Hoặc nhập API key trong tab <b>Cài đặt</b>.</div>
     <div class="chat" id="chat" aria-live="polite"></div>
     <div class="hints" id="hints"></div>
     <div class="composer">
@@ -343,7 +353,8 @@ img{max-width:100%}
     </div>
     <div class="card">
       <h3>Trợ lý AI để trò chuyện</h3>
-      <p style="margin:0">Phần Trò chuyện, Gợi ý câu nói, Tổng kết và Tạo từ mới dùng Claude của Anthropic. Bạn cần một <b>API key</b> (tạo tại console.anthropic.com, trả tiền theo lượng dùng). Key chỉ lưu trên máy này và chỉ gửi tới Anthropic.</p>
+      <p style="margin:0"><b>Cách miễn phí:</b> mở <a href="https://claude.ai/artifact/6FLfJHtmZ7i77qMLBvaKgZ" target="_blank" rel="noopener">bản app trong Claude</a>. AI dùng lượt trong gói Claude của bạn, không cần API key.</p>
+      <p style="margin:0"><b>Cách dùng ngay trong app này:</b> phần Trò chuyện, Gợi ý câu nói, Tổng kết và Tạo từ mới dùng Claude của Anthropic. Bạn cần một <b>API key</b> (tạo tại console.anthropic.com, trả tiền theo lượng dùng). Key chỉ lưu trên máy này và chỉ gửi tới Anthropic.</p>
       <label class="fld" for="ai-key">API key</label>
       <div class="keyrow">
         <input type="password" id="ai-key" placeholder="sk-ant-..." autocomplete="off" autocapitalize="off" spellcheck="false">
