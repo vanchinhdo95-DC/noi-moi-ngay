@@ -253,6 +253,11 @@ img{max-width:100%}
       <p class="lede" id="l-partner"></p>
     </div>
     <div class="mission"><b>Nhiệm vụ</b><span id="l-mission"></span></div>
+    <a class="free-ai" id="voice-claude" href="https://claude.ai/new" target="_blank" rel="noopener">
+      <span class="free-ai-t">Nói chuyện bằng giọng với Claude (miễn phí)</span>
+      <span class="free-ai-s">Mở Claude với kịch bản bài này đã soạn sẵn. Gửi tin nhắn, rồi bấm nút chế độ giọng nói (hình sóng âm) để nói và nghe.</span>
+      <span class="free-ai-go" aria-hidden="true">→</span>
+    </a>
     <details class="targets" id="targets" open>
       <summary><span>Từ vựng cần dùng</span><span class="count" id="t-count"></span></summary>
       <div class="tchips" id="tchips"></div>
@@ -1687,7 +1692,7 @@ function renderTopics(){
 /* ---------- LESSON / CHAT ---------- */
 const lesson = {t:null, turns:[], used:new Set(), busy:false, log:[]};
 const levelSel=$('#level-sel'); levelSel.value=S.level||'B1';
-levelSel.addEventListener('change', ()=>{ S.level=levelSel.value; save(); });
+levelSel.addEventListener('change', ()=>{ S.level=levelSel.value; save(); if (lesson.t) $('#voice-claude').href='https://claude.ai/new?q='+encodeURIComponent(voicePrompt(lesson.t)); });
 const autoRead = () => $('#auto-sel').value==='1';
 const autoSend = () => $('#autosend-sel').value==='1';
 $('#back-topics').addEventListener('click', ()=>{ stopAllMic(); lesson.t=null; showTab('talk'); });
@@ -1704,12 +1709,34 @@ function startLesson(t){
   $('#l-name').textContent=t.name;
   $('#l-partner').textContent='Bạn đang nói chuyện với '+t.partner+'. Trả lời tự nhiên như nói chuyện thật nhé.';
   $('#l-mission').textContent=t.mission;
+  $('#voice-claude').href='https://claude.ai/new?q='+encodeURIComponent(voicePrompt(t));
   $('#targets').open=true;
   renderTargets();
   $('#chat').replaceChildren(aiBubble(t.open, t.vi, [], null));
   $('#hints').replaceChildren();
   $('#box').value='';
 }
+/* Ready-made role-play prompt for Claude's own voice mode (free on the learner's Claude plan, real phone mic). */
+function voicePrompt(t){
+  const lv=S.level||'B1';
+  const words=topicWords(t.id).map(w=>w.word).join(', ');
+  return `Let's practise spoken English. I am a Vietnamese adult, English level ${lv}.
+Role-play: you are ${t.role}. Stay in character, like a real conversation.
+My goal (in Vietnamese): ${t.mission}
+Rules:
+- Speak naturally and keep each reply short: 1-2 sentences, one question at a time, words suitable for level ${lv}.
+- Help me practise these words, and steer the talk so I need them: ${words}.
+- If I make a grammar or word mistake, first say "Better:" and the correct sentence, then continue the role-play.
+- If I say something in Vietnamese, tell me how to say it in English, then continue.
+- When I say "finish", give a short summary of my mistakes and the words I used well.
+Start now with exactly: "${t.open}"`;
+}
+document.addEventListener('click', e=>{
+  const a=e.target.closest && e.target.closest('#voice-claude');
+  if (!a || !lesson.t) return;
+  try{ navigator.clipboard && navigator.clipboard.writeText(voicePrompt(lesson.t)).catch(()=>{}); }catch(err){}
+  toast('Đã mở Claude. Gửi tin nhắn có sẵn, rồi bấm nút chế độ giọng nói để nói chuyện.');
+});
 function renderTargets(){
   const box=$('#tchips'); box.replaceChildren();
   const ws=topicWords(lesson.t.id);
