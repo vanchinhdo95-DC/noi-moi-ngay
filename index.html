@@ -383,6 +383,12 @@ img{max-width:100%}
     <div class="card">
       <h3>Kiểm tra micro</h3>
       <p style="margin:0">Bấm nút, khi thấy dòng <b>"Hãy nói: hello, how are you"</b> thì nói to câu đó. App kiểm tra từng bước và cho biết bước nào bị lỗi. Chụp màn hình kết quả gửi cho người hỗ trợ nếu cần.</p>
+      <label class="fld">Bộ nghe giọng nói
+        <select id="asr-sel">
+          <option value="accurate">Chính xác — Whisper base (tải khoảng 130 MB)</option>
+          <option value="fast">Nhanh — Whisper tiny (tải khoảng 40 MB)</option>
+        </select>
+      </label>
       <div class="row"><button class="btn primary" id="diag-btn" type="button">Kiểm tra micro</button></div>
       <ol class="steps" id="diag-out" style="font-size:13.5px"></ol>
     </div>
@@ -1495,35 +1501,74 @@ function nativeToggle(target){
 }
 /* Phone-mic path (used on iPhone, and wherever the browser's speech recognition is blocked):
    record with the phone's microphone, then turn the English speech into text on the phone itself
-   with Whisper tiny (transformers.js). Free; the ~40 MB model downloads once and is then cached for offline use. */
+   with Whisper (transformers.js). Free; the model downloads once and is then cached for offline use.
+   "accurate" = Whisper base.en with a full-precision encoder (quantising the encoder costs the most accuracy);
+   "fast" = Whisper tiny.en, fully 8-bit. */
 const ASR_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+const ASR_MODELS = {
+  accurate: {id:'Xenova/whisper-base.en', dtype:{encoder_model:'fp32', decoder_model_merged:'q8'}, size:'khoảng 130 MB', label:'Chính xác (Whisper base)'},
+  fast:     {id:'Xenova/whisper-tiny.en', dtype:'q8', size:'khoảng 40 MB', label:'Nhanh (Whisper tiny)'}
+};
+const ASR_KEY = 'noi-moi-ngay-asr';
+function asrChoice(){ try{ const c=localStorage.getItem(ASR_KEY); return ASR_MODELS[c] ? c : 'accurate'; }catch(e){ return 'accurate'; } }
 const canWhisper = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.WebAssembly);
-let asrPromise=null, wRec=null, wTarget=null, wAbort=false;
+let asrPromise=null, asrLoadedFor=null, wRec=null, wTarget=null, wAbort=false;
 function micStatus(target, text){
   if (target && target.diag){ const d=target.diag.querySelector('.counter'); if (d && text) d.textContent=text; return; }
   if (target && target.btn===micSpeak){ if (text) $('#ph-heard').replaceChildren(text); }
   else $('#mic-status').textContent = text;
 }
 function loadASR(){
+  const choice = asrChoice();
+  if (asrPromise && asrLoadedFor !== choice){
+    const old = asrPromise; asrPromise = null;
+    old.then(p=>{ try{ p.dispose && p.dispose(); }catch(e){} }).catch(()=>{});
+  }
   if (!asrPromise){
+    const m = ASR_MODELS[choice];
+    asrLoadedFor = choice;
     asrPromise = (async ()=>{
       const T = await import(ASR_LIB);
       T.env.allowLocalModels = false;
       const files = {};
-      return T.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
-        dtype: 'q8',
+      return T.pipeline('automatic-speech-recognition', m.id, {
+        dtype: m.dtype,
         progress_callback: p => {
           if (p && p.status==='progress' && p.total){
             files[p.file] = [p.loaded, p.total];
             const v = Object.values(files), l = v.reduce((a,b)=>a+b[0],0), t = v.reduce((a,b)=>a+b[1],0);
-            micStatus(wTarget, 'Đang tải bộ nghe giọng nói lần đầu: ' + Math.round(l/t*100) + '% (khoảng 40 MB, chỉ tải một lần)');
+            micStatus(wTarget, 'Đang tải bộ nghe giọng nói lần đầu: ' + Math.round(l/t*100) + '% (' + m.size + ', chỉ tải một lần)');
           }
         }
       });
     })();
-    asrPromise.catch(()=>{ asrPromise=null; });
+    asrPromise.catch(()=>{ asrPromise=null; asrLoadedFor=null; });
   }
   return asrPromise;
+}
+/* Clean the recording before recognition: trim leading/trailing silence (Whisper invents words in long silences),
+   keep a little padding, and raise quiet speech to a steady level. */
+function cleanPCM(pcm){
+  const sr=16000, win=Math.round(sr*0.02), n=Math.floor(pcm.length/win);
+  if (n < 5) return pcm;
+  const rms = new Float32Array(n);
+  for (let i=0;i<n;i++){ let s=0; for (let j=i*win;j<(i+1)*win;j++) s+=pcm[j]*pcm[j]; rms[i]=Math.sqrt(s/win); }
+  const sorted = Array.from(rms).sort((a,b)=>a-b);
+  const floor = sorted[Math.floor(n*0.1)], peakR = sorted[n-1];
+  const thr = Math.max(floor*2.5, peakR*0.08, 0.004);
+  let a=0, b=n-1;
+  while (a<n && rms[a]<thr) a++;
+  while (b>a && rms[b]<thr) b--;
+  if (a>=b) return pcm;
+  const start = Math.max(0, (a-15)*win), end = Math.min(pcm.length, (b+20)*win); // ~0.3 s before, ~0.4 s after
+  const out = pcm.slice(start, end);
+  let peak=0; for (let i=0;i<out.length;i++){ const v=Math.abs(out[i]); if (v>peak) peak=v; }
+  if (peak>0 && peak<0.7){ const g=Math.min(0.9/peak, 8); for (let i=0;i<out.length;i++) out[i]*=g; }
+  return out;
+}
+async function transcribe(asr, pcm){
+  const out = await asr(cleanPCM(pcm));
+  return String(out && out.text || '').replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
 }
 async function to16k(blob){
   const buf = await blob.arrayBuffer();
@@ -1563,8 +1608,9 @@ function whisperToggle(target){
     let mr; try{ mr = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined); }
     catch(e){ stream.getTracks().forEach(t=>t.stop()); fail('Thiết bị này không ghi âm được.', true); return; }
     const chunks=[]; mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    // Stop by itself after ~1.5 s of silence once the learner has spoken (max 30 s).
-    let raf=0, spoke=false, quietSince=0; const t0=Date.now();
+    // Stop by itself after ~2 s of silence once the learner has spoken (max 30 s).
+    // The speech threshold adapts to the room: it is measured from the first half second of background noise.
+    let raf=0, spoke=false, quietSince=0, floor=0, floorN=0; const t0=Date.now();
     if (ac){
       try{
         const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
@@ -1573,8 +1619,10 @@ function whisperToggle(target){
           if (mr.state!=='recording') return;
           an.getFloatTimeDomainData(buf); let s=0; for (let i=0;i<buf.length;i++) s+=buf[i]*buf[i];
           const rms = Math.sqrt(s/buf.length), now = Date.now();
-          if (rms > 0.02){ spoke=true; quietSince=0; }
-          else if (spoke){ if (!quietSince) quietSince=now; else if (now-quietSince > 1500){ mr.stop(); return; } }
+          if (now-t0 < 500 && !spoke){ floor = (floor*floorN + rms)/(++floorN); }
+          const thr = Math.max(0.012, floor*3);
+          if (rms > thr){ spoke=true; quietSince=0; }
+          else if (spoke){ if (!quietSince) quietSince=now; else if (now-quietSince > 2000){ mr.stop(); return; } }
           if (now-t0 > 30000){ mr.stop(); return; }
           raf = requestAnimationFrame(tick);
         };
@@ -1591,8 +1639,7 @@ function whisperToggle(target){
         if (pcm.length < 16000*0.3) throw {code:'nothing'};
         const asr = await loadASR();
         micStatus(target, 'Đang nhận dạng giọng nói…');
-        const out = await asr(pcm);
-        const text = String(out && out.text || '').replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+        const text = await transcribe(asr, pcm);
         if (!text) throw {code:'nothing'};
         micState='idle'; micTarget=null; updateMicButtons(); micStatus(target,'');
         target.final && target.final(text);
@@ -2213,6 +2260,11 @@ $('#bk-import').addEventListener('change', async e=>{
   e.target.value='';
 });
 
+$('#asr-sel').value = asrChoice();
+$('#asr-sel').addEventListener('change', e=>{
+  try{ localStorage.setItem(ASR_KEY, e.target.value); }catch(err){}
+  toast(e.target.value==='accurate' ? 'Đã chọn bộ nghe chính xác. Lần bấm micro tới app sẽ tải khoảng 130 MB (một lần).' : 'Đã chọn bộ nghe nhanh.');
+});
 /* ---------- mic self-test (Settings) ---------- */
 $('#diag-btn').addEventListener('click', ()=>{
   const out=$('#diag-out'); out.replaceChildren();
@@ -2220,7 +2272,7 @@ $('#diag-btn').addEventListener('click', ()=>{
   const line=(ok, label, detail)=>{ const li=el('li',{}, el('span',{class: ok===true?'ok-text':ok===false?'err-text':''}, (ok===true?'✓ ':ok===false?'✗ ':'… ')+label), detail?el('div',{class:'counter',style:'font-family:var(--f-body);overflow-wrap:anywhere'}, String(detail)):null); out.append(li); return li; };
   const msg=e=>(e && (e.name ? e.name+': ' : '') + (e.message || e.code || e)) || 'không rõ';
   const ua=navigator.userAgent, iosv=(ua.match(/OS (\d+)_(\d+)/)||[]).slice(1).join('.');
-  line(null, 'Thiết bị', (isIOS?'iPhone/iPad iOS '+(iosv||'?'):'Không phải iPhone')+' · '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?'mở từ màn hình chính':'mở trong trình duyệt')+' · bản app: whisper-1');
+  line(null, 'Thiết bị', (isIOS?'iPhone/iPad iOS '+(iosv||'?'):'Không phải iPhone')+' · '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?'mở từ màn hình chính':'mở trong trình duyệt')+' · bộ nghe: '+ASR_MODELS[asrChoice()].label);
   line(!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia), 'Trình duyệt hỗ trợ micro');
   line(!!window.MediaRecorder, 'Trình duyệt hỗ trợ ghi âm', window.MediaRecorder ? ['audio/mp4','audio/webm'].filter(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)).join(', ')||'không có định dạng' : '');
   line(!!window.WebAssembly, 'Trình duyệt chạy được bộ nghe giọng nói (WebAssembly)');
@@ -2247,13 +2299,13 @@ $('#diag-btn').addEventListener('click', ()=>{
     let pcm;
     try{ pcm=await to16k(new Blob(chunks,{type:mr.mimeType||mime||'audio/mp4'})); line(true,'Đọc file ghi âm', (pcm.length/16000).toFixed(1)+' giây'); }
     catch(e){ line(false,'Đọc file ghi âm', msg(e)); btn.disabled=false; return; }
-    const ld=line(null,'Tải bộ nghe giọng nói','Đang tải… (lần đầu khoảng 40 MB)');
+    const ld=line(null,'Tải bộ nghe giọng nói','Đang tải… (lần đầu '+ASR_MODELS[asrChoice()].size+')');
     wTarget={diag:ld};
     let asr; const t0=performance.now();
     try{ asr=await loadASR(); ld.remove(); line(true,'Tải bộ nghe giọng nói', Math.round((performance.now()-t0)/1000)+' giây'); }
     catch(e){ ld.remove(); line(false,'Tải bộ nghe giọng nói', msg(e)); btn.disabled=false; return; }
     const rn=line(null,'Nhận dạng giọng nói','Đang chạy…'); const t1=performance.now();
-    try{ const r=await asr(pcm); rn.remove(); const text=String(r&&r.text||'').trim(); line(!!text,'Nhận dạng giọng nói', '"'+text+'" · '+((performance.now()-t1)/1000).toFixed(1)+' giây'); }
+    try{ const text=await transcribe(asr, pcm); rn.remove(); line(!!text,'Nhận dạng giọng nói', '"'+text+'" · '+((performance.now()-t1)/1000).toFixed(1)+' giây'); }
     catch(e){ rn.remove(); line(false,'Nhận dạng giọng nói', msg(e)); }
     btn.disabled=false;
   })();
