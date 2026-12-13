@@ -1,0 +1,17 @@
+{
+  "name": "Nói Mỗi Ngày",
+  "short_name": "Nói Mỗi Ngày",
+  "description": "Luyện nói tiếng Anh giao tiếp: trò chuyện theo chủ đề, phát âm và từ vựng.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F0",
+  "theme_color": "#1F4FD8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

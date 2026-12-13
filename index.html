@@ -1,0 +1,2024 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nói Mỗi Ngày</title>
+<meta name="theme-color" content="#1F4FD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nói Mỗi Ngày">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: phone-first learner's notebook — compact header with progress, one working column, app-style bottom tab bar; target words are marked like a highlighter pen. */
+:root{
+  --bg:#F2F4F0; --surface:#FFFFFF; --sunk:#E9ECE6;
+  --ink:#15233B; --muted:#5A6577; --line:#D9DED5;
+  --accent:#1F4FD8; --accent-ink:#FFFFFF; --accent-soft:#E3EAFB;
+  --mark:#FFE36E; --mark-ink:#15233B;
+  --good:#17804F; --good-soft:#DDF1E6; --bad:#B93A25; --bad-soft:#F8E1DC;
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:12px; --nav:62px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141B; --surface:#171E28; --sunk:#121820;
+  --ink:#E6EBF2; --muted:#98A3B5; --line:#2A3341;
+  --accent:#86A6FF; --accent-ink:#0B1020; --accent-soft:#1D2944;
+  --mark:#E9C942; --mark-ink:#16130A;
+  --good:#52C68D; --good-soft:#15301F; --bad:#F2846F; --bad-soft:#3A1D18;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0F141B; --surface:#171E28; --sunk:#121820;
+  --ink:#E6EBF2; --muted:#98A3B5; --line:#2A3341;
+  --accent:#86A6FF; --accent-ink:#0B1020; --accent-soft:#1D2944;
+  --mark:#E9C942; --mark-ink:#16130A;
+  --good:#52C68D; --good-soft:#15301F; --bad:#F2846F; --bad-soft:#3A1D18;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);margin:0;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:0 calc(var(--nav) + 40px + env(safe-area-inset-bottom,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1}
+.brand .hl{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px}
+.stats{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.stat{display:flex;align-items:baseline;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+.stat b{font:500 12.5px var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{display:flex;width:100%;max-width:760px}
+nav.tabs button{flex:1;background:none;border:0;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+nav.tabs button .ic,nav.tabs button .ic svg{width:22px;height:22px}
+nav.tabs button[aria-selected="true"]{color:var(--accent)}
+section.panel{display:flex;flex-direction:column;gap:14px;padding-top:16px}
+h2{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0;text-wrap:balance;line-height:1.15}
+h3{font-family:var(--f-display);font-weight:600;font-size:17px;margin:0}
+.lede{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+label.fld{display:flex;flex-direction:column;gap:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;min-width:0}
+select,input[type=text],textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;max-width:100%;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted);padding:6px 8px}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{padding:5px 10px;font-size:13px}
+.mic.on{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.ic{display:inline-flex;width:16px;height:16px;flex:none}
+.ic svg{width:16px;height:16px}
+.icon-btn{border:0;background:none;color:var(--muted);cursor:pointer;padding:5px;border-radius:8px;display:inline-flex}
+.icon-btn:hover{color:var(--accent);background:var(--accent-soft)}
+.note{font-size:13px;color:var(--muted);background:var(--sunk);border-radius:10px;padding:8px 12px}
+.note.warn{color:var(--bad);background:var(--bad-soft)}
+/* topic grid */
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.cats button,.topics button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;white-space:nowrap;font-weight:500}
+.cats button[aria-pressed="true"],.topics button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tcard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.tcard:hover{border-color:var(--accent)}
+.tcard .n{font-weight:700;font-size:15px;line-height:1.3}
+.tcard .p{font-size:12.5px;color:var(--muted)}
+.bar{height:5px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:99px}
+.tcard .meta{display:flex;justify-content:space-between;font:500 11px var(--f-mono);color:var(--muted)}
+/* lesson */
+.lesson-head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.mission{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:14px}
+.mission b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+details.targets{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+details.targets summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;list-style:none}
+details.targets summary::-webkit-details-marker{display:none}
+details.targets summary .count{font:500 12px var(--f-mono);color:var(--muted)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px 4px 10px;font-size:13px;background:var(--bg);cursor:pointer;text-align:left}
+.tchip small{color:var(--muted)}
+.tchip.used{background:var(--good-soft);border-color:var(--good)}
+.tchip.used::before{content:"✓";color:var(--good);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:120px}
+.msg{display:flex;flex-direction:column;gap:6px;max-width:90%;min-width:0}
+.msg.ai{align-self:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.who{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.bubble{padding:10px 14px;border-radius:16px;overflow-wrap:anywhere;min-width:0;font-size:15.5px}
+.ai .bubble{background:var(--accent-soft);border-bottom-left-radius:4px}
+.me .bubble{background:var(--surface);border:1px solid var(--line);border-bottom-right-radius:4px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px}
+.bubble .vi{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.tools{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.saved{background:var(--mark);color:var(--mark-ink);border-color:var(--mark);cursor:default}
+.fbpill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.fbpill.ok{background:var(--good-soft);color:var(--good)}
+.fbpill.err{background:var(--bad-soft);color:var(--bad)}
+.fb{font-size:13.5px;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;max-width:100%}
+.fb.ok{background:var(--good-soft)}
+.fb.err{background:var(--bad-soft)}
+.fb .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.coach{font-size:13px;color:var(--ink);background:var(--mark);background:color-mix(in srgb,var(--mark) 35%,var(--surface));border-radius:10px;padding:6px 10px;max-width:100%}
+.coach b{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.typing{color:var(--muted);font-style:italic}
+.composer{position:sticky;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);z-index:4}
+.composer .line{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;resize:none;min-height:46px;max-height:140px}
+.mic-big{width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.mic-big .ic,.mic-big .ic svg{width:24px;height:24px}
+.mic-big:disabled{opacity:.4}
+.send-btn{height:46px}
+.hints{display:flex;flex-direction:column;gap:6px}
+.hint{text-align:left;border:1px dashed var(--accent);background:var(--surface);border-radius:10px;padding:8px 12px;cursor:pointer}
+.hint small{display:block;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.summary-card .score-n{font:500 40px/1 var(--f-mono)}
+.summary-card ul{margin:0;padding-left:18px}
+.phrase{font-family:var(--f-display);font-weight:600;font-size:clamp(21px,5.5vw,30px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.phrase .w.hit{color:var(--good)}
+.phrase .w.miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:5px}
+.phrase-vi{color:var(--muted)}
+.heard{font-size:14px;color:var(--muted);min-height:1.5em}
+.heard b{color:var(--ink);font-weight:500}
+.score{display:flex;align-items:center;gap:12px}
+.score .n{font:500 32px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.meter{flex:1;height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+.counter{font:500 12px var(--f-mono);color:var(--muted)}
+.seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;color:var(--muted);font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.summary div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.summary b{display:block;font:500 22px var(--f-mono);font-variant-numeric:tabular-nums}
+.summary span{font-size:12px;color:var(--muted)}
+.flash{min-height:250px;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.flash .word{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,8vw,44px);letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.flash .type{font:500 12px var(--f-mono);color:var(--muted)}
+.flash .mean{font-size:20px;font-weight:600}
+.flash .ex{color:var(--muted);font-style:italic;max-width:52ch}
+.flash .tap{font-size:12px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grades .btn{flex-direction:column;gap:0;white-space:normal;padding:10px 6px}
+.grades .btn small{font-weight:400;font-size:11px;color:var(--muted)}
+.grades .again{border-color:var(--bad)}
+.grades .good{border-color:var(--good)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:10px 12px;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .main{min-width:0}
+.li .w{font-weight:700}
+.li .w small{font:500 11px var(--f-mono);color:var(--muted);margin-left:6px}
+.li .m{font-size:14px}
+.li .e{font-size:13px;color:var(--muted);font-style:italic}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;background:var(--sunk);color:var(--muted)}
+.pill.learning{background:var(--accent-soft);color:var(--accent)}
+.pill.known{background:var(--good-soft);color:var(--good)}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;z-index:20;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+img{max-width:100%}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:200px}
+.ok-text{color:var(--good);font-weight:600}
+.err-text{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Nói <span class="hl">Mỗi Ngày</span></div>
+    <div class="stats" aria-label="Tiến độ">
+      <div class="stat">Chuỗi <b id="st-streak">0</b> ngày</div>
+      <div class="stat"><b id="st-xp">0</b> XP</div>
+      <div class="stat">Thuộc <b id="st-known">0</b> từ</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TALK: topic list -->
+  <section class="panel" id="p-topics">
+    <div>
+      <h2>Hôm nay bạn muốn nói về chủ đề gì?</h2>
+      <p class="lede" id="topics-lede">Mỗi chủ đề có một người bạn nói chuyện riêng, một nhiệm vụ và 12 từ vựng cần dùng. Bạn dùng từ nào trong câu nói thì từ đó được đánh dấu xanh.</p>
+    </div>
+    <input type="text" id="t-search" placeholder="Tìm chủ đề hoặc từ vựng, ví dụ: hoá đơn, deadline…" autocomplete="off">
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- TALK: lesson -->
+  <section class="panel" id="p-lesson" hidden>
+    <div class="lesson-head">
+      <button class="btn ghost" id="back-topics" style="padding-left:0">← Chủ đề</button>
+      <div class="row">
+        <button class="btn small" id="restart">Bắt đầu lại</button>
+        <button class="btn small primary" id="finish">Tổng kết</button>
+      </div>
+    </div>
+    <div>
+      <h2 id="l-name"></h2>
+      <p class="lede" id="l-partner"></p>
+    </div>
+    <div class="mission"><b>Nhiệm vụ</b><span id="l-mission"></span></div>
+    <details class="targets" id="targets" open>
+      <summary><span>Từ vựng cần dùng</span><span class="count" id="t-count"></span></summary>
+      <div class="tchips" id="tchips"></div>
+      <div class="row" style="margin-top:10px"><span class="note" style="flex:1">Bấm vào từ để nghe phát âm. Cố gắng dùng hết các từ khi trò chuyện.</span></div>
+    </details>
+    <div class="row">
+      <label class="fld">Trình độ<select id="level-sel">
+        <option value="A2">A2 · Cơ bản</option>
+        <option value="B1" selected>B1 · Trung cấp</option>
+        <option value="B2">B2 · Khá</option>
+      </select></label>
+      <label class="fld">Đọc to câu trả lời<select id="auto-sel"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
+      <label class="fld">Dừng nói thì tự gửi<select id="autosend-sel"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
+    </div>
+    <div class="note warn" id="ai-off" hidden>Để trò chuyện với AI, hãy nhập API key trong tab <b>Cài đặt</b>. Bạn vẫn dùng được phần Phát âm và Từ vựng mà không cần key.</div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="hints" id="hints"></div>
+    <div class="composer">
+      <div class="line">
+        <button class="mic-big mic" id="mic-chat" type="button" aria-label="Nói"></button>
+        <textarea id="box" rows="1" placeholder="Nhấn micro để nói, hoặc gõ. Chưa biết nói sao thì gõ tiếng Việt."></textarea>
+        <button class="btn primary send-btn" id="send" type="button">Gửi</button>
+      </div>
+      <div class="row between">
+        <span class="counter" id="mic-status"></span>
+        <button class="btn ghost small" id="hint-btn" type="button">Gợi ý câu nói</button>
+      </div>
+      <div class="note" id="mic-note" hidden></div>
+    </div>
+  </section>
+
+  <!-- SPEAK -->
+  <section class="panel" id="p-speak" hidden>
+    <div>
+      <h2>Nghe rồi nói theo</h2>
+      <p class="lede">Chọn chủ đề, nghe câu mẫu rồi nhấn micro đọc lại. Từ máy nghe đúng sẽ chuyển xanh, từ chưa rõ sẽ bị gạch đỏ.</p>
+    </div>
+    <label class="fld">Chủ đề<select id="sp-topic"></select></label>
+    <div class="card">
+      <div class="row between"><span class="counter" id="ph-count"></span>
+        <div class="row"><button class="btn ghost" id="ph-prev">← Trước</button><button class="btn ghost" id="ph-next">Sau →</button></div></div>
+      <div class="phrase" id="ph-text"></div>
+      <div class="phrase-vi" id="ph-vi"></div>
+      <div class="row">
+        <button class="btn" id="ph-listen"></button>
+        <button class="btn" id="ph-slow"></button>
+        <button class="btn mic primary" id="mic-speak" type="button"></button>
+      </div>
+      <div class="row" id="sp-kb" hidden>
+        <input type="text" id="sp-kb-input" placeholder="Bấm micro trên bàn phím và đọc câu trên…" style="flex:1;min-width:180px" autocomplete="off" autocapitalize="off">
+        <button class="btn" id="sp-kb-go">Chấm điểm</button>
+      </div>
+      <div class="heard" id="ph-heard">Bạn nói: <b>—</b></div>
+      <div class="score"><span class="n" id="ph-score">–</span><div class="meter"><i id="ph-meter"></i></div></div>
+    </div>
+    <div class="row">
+      <input type="text" id="ph-custom" placeholder="Hoặc dán một câu tiếng Anh bạn muốn luyện…" style="flex:1;min-width:200px">
+      <button class="btn" id="ph-use">Luyện câu này</button>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="panel" id="p-vocab" hidden>
+    <div>
+      <h2>Sổ từ vựng</h2>
+      <p class="lede">Học bằng thẻ ghi nhớ: từ nào bạn hay quên sẽ quay lại sớm hơn, từ đã nhớ thì giãn lịch ôn dần.</p>
+    </div>
+    <label class="fld">Chủ đề<select id="v-topic"></select></label>
+    <div class="summary">
+      <div><b id="vs-due">0</b><span>Cần ôn hôm nay</span></div>
+      <div><b id="vs-new">0</b><span>Từ chưa học</span></div>
+      <div><b id="vs-known">0</b><span>Đã thuộc</span></div>
+    </div>
+    <div class="seg" role="group" aria-label="Chế độ">
+      <button data-vm="flash" aria-pressed="true">Thẻ ghi nhớ</button>
+      <button data-vm="quiz" aria-pressed="false">Trắc nghiệm</button>
+      <button data-vm="list" aria-pressed="false">Danh sách</button>
+    </div>
+    <div id="vm-flash"></div>
+    <div id="vm-quiz" hidden></div>
+    <div id="vm-list" hidden>
+      <div class="card" style="padding:14px;gap:8px;margin-bottom:12px" id="gen-box">
+        <h3>Thêm từ mới bằng AI</h3>
+        <div class="row">
+          <input type="text" id="gen-topic" placeholder="Chủ đề, ví dụ: ngân hàng, bóng đá, kế toán…" style="flex:1;min-width:180px">
+          <button class="btn primary" id="gen-btn">Tạo 10 từ</button>
+        </div>
+      </div>
+      <div class="list" id="word-list"></div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="panel" id="p-install" hidden>
+    <div>
+      <h2>Cài đặt</h2>
+      <p class="lede">Không cần tài khoản. Tiến độ học lưu ngay trên điện thoại này. Từ vựng, thẻ ghi nhớ và luyện phát âm dùng được cả khi không có mạng.</p>
+    </div>
+    <div class="card">
+      <h3>Trợ lý AI để trò chuyện</h3>
+      <p style="margin:0">Phần Trò chuyện, Gợi ý câu nói, Tổng kết và Tạo từ mới dùng Claude của Anthropic. Bạn cần một <b>API key</b> (tạo tại console.anthropic.com, trả tiền theo lượng dùng). Key chỉ lưu trên máy này và chỉ gửi tới Anthropic.</p>
+      <label class="fld" for="ai-key">API key</label>
+      <div class="keyrow">
+        <input type="password" id="ai-key" placeholder="sk-ant-..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn" id="ai-key-show" type="button">Hiện</button>
+      </div>
+      <label class="fld">Mô hình
+        <select id="ai-model">
+          <option value="claude-opus-5-5">Claude Opus 5.5 · thông minh nhất</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 · cân bằng</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 · nhanh và rẻ nhất</option>
+        </select>
+      </label>
+      <div class="counter" id="ai-cost" style="font-family:var(--f-body)"></div>
+      <div class="row">
+        <button class="btn primary" id="ai-save" type="button">Lưu và kiểm tra</button>
+        <button class="btn ghost" id="ai-clear" type="button">Xoá key</button>
+      </div>
+      <div id="ai-status" class="counter" style="font-family:var(--f-body)"></div>
+    </div>
+    <div class="card">
+      <h3>Cài lên iPhone</h3>
+      <ol class="steps">
+        <li>Mở địa chỉ của app bằng <b>Safari</b>.</li>
+        <li>Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên) ở thanh dưới.</li>
+        <li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li>
+        <li>Từ giờ mở app bằng biểu tượng <b>Nói Mỗi Ngày</b> trên màn hình chính. App chạy toàn màn hình, không có thanh địa chỉ.</li>
+      </ol>
+      <p class="note" style="margin:0">Android: mở bằng Chrome, bấm ⋮ rồi chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Sao lưu tiến độ</h3>
+      <p style="margin:0">Tiến độ chỉ nằm trên máy này. Hãy sao lưu trước khi xoá app hoặc đổi điện thoại. API key không nằm trong file sao lưu.</p>
+      <div class="row">
+        <button class="btn" id="bk-export" type="button">Tải file sao lưu</button>
+        <label class="btn" for="bk-import">Khôi phục từ file</label>
+        <input type="file" id="bk-import" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Dùng micro trên iPhone</h3>
+      <ol class="steps">
+        <li>Bấm nút micro tròn trong app. Nếu iPhone hỏi quyền dùng micro hoặc nhận dạng giọng nói, chọn <b>Cho phép</b>.</li>
+        <li>Nếu app không bật được micro, app sẽ tự đưa con trỏ vào ô nhập. Bạn bấm <b>biểu tượng micro ở góc dưới bàn phím</b> rồi nói, nói xong bấm <b>Gửi</b>.</li>
+        <li>Để máy nghe đúng tiếng Anh, thêm bàn phím English: <b>Cài đặt → Cài đặt chung → Bàn phím → Bàn phím → Thêm bàn phím mới → English (US)</b>. Khi nói, bấm biểu tượng quả địa cầu để chuyển sang English.</li>
+        <li>Chưa thấy micro trên bàn phím? Bật tại <b>Cài đặt → Cài đặt chung → Bàn phím → Bật đọc chính tả</b>.</li>
+        <li>Không nghe thấy tiếng đọc? Gạt nút <b>im lặng</b> ở cạnh iPhone sang chế độ có chuông và tăng âm lượng.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist"><div class="in">
+  <button role="tab" data-tab="talk" aria-selected="true"><span class="ic" data-i="chat"></span>Trò chuyện</button>
+  <button role="tab" data-tab="speak" aria-selected="false"><span class="ic" data-i="mic"></span>Phát âm</button>
+  <button role="tab" data-tab="vocab" aria-selected="false"><span class="ic" data-i="book"></span>Từ vựng</button>
+  <button role="tab" data-tab="install" aria-selected="false"><span class="ic" data-i="phone"></span>Cài đặt</button>
+</div></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (v==null || v===false) continue;
+    if (k==='class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v===true ? '' : v);
+  }
+  for (const k of kids.flat()){ if (k==null || k===false) continue; e.append(k.nodeType ? k : String(k)); }
+  return e;
+}
+const ICONS = {
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4z"/><path d="M12 5v15"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>'
+};
+function icon(n){ const s = el('span',{class:'ic','aria-hidden':'true'}); s.innerHTML = ICONS[n]; return s; }
+for (const s of document.querySelectorAll('[data-i]')) s.innerHTML = ICONS[s.dataset.i];
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 3000); }
+const DAY = 86400000;
+const today = () => new Date().toLocaleDateString('en-CA');
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+/* Standalone build: no Claude viewer runtime. Speech uses the phone's own engines, progress lives in localStorage. */
+const use = () => Promise.resolve(null);
+
+/* ---------- Claude API (user's own key, stored on this device only) ---------- */
+const AI_KEY = 'noi-moi-ngay-ai';
+function aiCfg(){ try{ return JSON.parse(localStorage.getItem(AI_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function saveAiCfg(c){ try{ localStorage.setItem(AI_KEY, JSON.stringify(c)); }catch(e){} }
+const DEFAULT_MODEL = 'claude-opus-5-5';
+function toMessages(input){
+  if (typeof input === 'string') return [{role:'user', content:input}];
+  const out=[];
+  for (const m of input){ const last=out[out.length-1]; if (last && last.role===m.role) last.content += '\n\n'+m.content; else out.push({role:m.role, content:String(m.content)}); }
+  return out;
+}
+async function callClaude(input, opts){
+  opts = opts || {};
+  const cfg = aiCfg();
+  if (!cfg.key) throw {code:'no_key'};
+  const model = cfg.model || DEFAULT_MODEL;
+  const useFallback = model !== 'claude-haiku-5-5' && !opts._noFallback;
+  const body = {model, max_tokens: 8000, messages: toMessages(input), output_config:{effort: opts.modelTier==='default' ? 'medium' : 'low'}};
+  if (opts.json) body.system = 'A program parses your reply. Output only the JSON value that was asked for: no Markdown fences, no text before or after it.';
+  const headers = {'content-type':'application/json', 'x-api-key':cfg.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'};
+  if (useFallback){ body.fallbacks='default'; headers['anthropic-beta']='server-side-fallback-2026-07-01'; }
+  let res;
+  try{ res = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', headers, body:JSON.stringify(body), signal:opts.signal}); }
+  catch(e){ throw {code: e && e.name==='AbortError' ? 'cancelled' : 'offline'}; }
+  if (!res.ok){
+    let msg=''; try{ const j=await res.json(); msg=(j && j.error && j.error.message) || ''; }catch(e){}
+    if (res.status===400 && useFallback && /fallback/i.test(msg)) return callClaude(input, {...opts, _noFallback:true});
+    const s=res.status;
+    const code = (s===401||s===403) ? 'bad_key' : /credit|billing|balance/i.test(msg) ? 'no_credit' : s===429 ? 'rate_limited' : (s>=500) ? 'upstream_error' : (s===404 && /model/i.test(msg)) ? 'bad_model' : 'invalid_request';
+    throw {code, message: msg};
+  }
+  const data = await res.json();
+  if (data.stop_reason === 'refusal') throw {code:'refused'};
+  const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+  if (!text) throw {code:'empty_completion'};
+  return {text, truncated: data.stop_reason==='max_tokens'};
+}
+function parseLooseJSON(t){
+  try{ return JSON.parse(t); }catch(e){}
+  const f = t.match(/```(?:json)?\s*([\s\S]*?)```/); if (f){ try{ return JSON.parse(f[1]); }catch(e){} }
+  const a = t.search(/[\[{]/), b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
+  if (a>=0 && b>a){ try{ return JSON.parse(t.slice(a,b+1)); }catch(e){} }
+  throw {code:'invalid_json', text:t};
+}
+const claudeSample = (input, opts) => callClaude(input, opts);
+claudeSample.json = async (input, opts) => parseLooseJSON((await callClaude(input, {...(opts||{}), json:true})).text);
+
+/* ---------- content: 35 topics × 12 words ---------- */
+const CATS = {all:'Tất cả', life:'Đời sống', go:'Đi lại & du lịch', work:'Công việc', ideas:'Ý kiến & xã hội'};
+const TOPIC_DEFS = [
+['intro','life','Làm quen & giới thiệu','Sam',"Sam, a friendly, chatty guy the learner just met at a friend's birthday party","Hi! I don't think we've met. I'm Sam, a friend of Anna's. How do you know her?","Chào bạn! Hình như chúng ta chưa gặp. Mình là Sam, bạn của Anna. Bạn quen Anna thế nào?","Giới thiệu tên, quê, công việc, tính cách và hỏi lại về Sam.",`originally|adv|vốn dĩ, gốc là|I'm originally from Hai Phong.
+grow up|phr v|lớn lên|I grew up in a small town.
+hometown|n|quê nhà|My hometown is famous for its seafood.
+introduce|v|giới thiệu|Let me introduce myself.
+occupation|n|nghề nghiệp|What's your occupation?
+currently|adv|hiện tại|I'm currently working as an engineer.
+in common|phrase|điểm chung|We have a lot in common.
+get to know|phrase|làm quen, tìm hiểu|It's nice to get to know you.
+outgoing|adj|hướng ngoại, cởi mở|She's very outgoing and friendly.
+introvert|n|người hướng nội|I'm a bit of an introvert.
+keep in touch|phrase|giữ liên lạc|Let's keep in touch.
+by the way|phrase|nhân tiện|By the way, what's your name again?`],
+['family','life','Gia đình','Lily',"Lily, a warm coworker chatting over lunch who loves talking about family","So, do you have a big family? I've got two younger brothers and they drive me crazy!","Bạn có gia đình đông người không? Mình có hai em trai, tụi nó làm mình phát điên luôn!","Kể về các thành viên trong gia đình và bạn thân với ai nhất.",`relative|n|họ hàng|Most of my relatives live in the countryside.
+sibling|n|anh chị em ruột|Do you have any siblings?
+only child|n|con một|I'm an only child.
+raise|v|nuôi dạy|My grandparents raised me.
+take after|phr v|giống (bố mẹ)|I take after my father.
+close to|adj|thân thiết với|I'm very close to my mum.
+get married|phrase|kết hôn|They got married last year.
+in-laws|n|nhà chồng / nhà vợ|We visit my in-laws every Tet.
+look after|phr v|chăm sóc|My mother looks after my kids.
+generation|n|thế hệ|Three generations live in our house.
+extended family|n|đại gia đình|My extended family is huge.
+family gathering|n|buổi họp mặt gia đình|We have a big family gathering at Tet.`],
+['home','life','Nhà cửa & việc nhà','Ben',"Ben, a friend who is looking for a new apartment and asks about the learner's home","I'm looking for a new place to live. What's your place like? Do you like it?","Mình đang tìm chỗ ở mới. Nhà bạn thế nào? Bạn có thích không?","Mô tả nhà bạn, khu bạn ở và ai làm việc nhà.",`apartment|n|căn hộ|We live in a small apartment.
+rent|n/v|tiền thuê; thuê|The rent is too high in the city centre.
+landlord|n|chủ nhà cho thuê|I need to call my landlord about the leak.
+spacious|adj|rộng rãi|The living room is very spacious.
+messy|adj|bừa bộn|My room is always messy.
+tidy up|phr v|dọn dẹp|I tidy up every Sunday.
+do the laundry|phrase|giặt đồ|I usually do the laundry at night.
+chore|n|việc nhà|Cooking is my favourite chore.
+leak|n/v|chỗ rò; rò rỉ|There's a leak in the bathroom.
+furniture|n|đồ nội thất|We bought some new furniture.
+move in|phr v|chuyển đến ở|We moved in last month.
+cozy|adj|ấm cúng|Your place is really cozy.`],
+['routine','life','Một ngày của bạn','Mia',"Mia, a cheerful friend chatting over coffee about daily life","You always look so busy! What does a normal day look like for you?","Lúc nào trông bạn cũng bận! Một ngày bình thường của bạn thế nào?","Kể về một ngày của bạn từ sáng đến tối.",`wake up|phr v|thức dậy|I usually wake up at six.
+commute|n/v|đi lại (đi làm)|My commute takes forty minutes.
+rush hour|n|giờ cao điểm|Traffic is terrible during rush hour.
+on the way|phrase|trên đường|I grab breakfast on the way to work.
+skip|v|bỏ qua|I sometimes skip breakfast.
+take a nap|phrase|chợp mắt|I take a short nap after lunch.
+busy|adj|bận|I'm really busy on Mondays.
+free time|n|thời gian rảnh|I don't have much free time.
+stay up late|phrase|thức khuya|I stayed up late watching a movie.
+run errands|phrase|chạy việc vặt|I run errands on Saturday morning.
+routine|n|thói quen hằng ngày|Exercise is part of my routine.
+exhausted|adj|kiệt sức|I'm exhausted after work.`],
+['weather','life','Thời tiết & mùa','Tom',"Tom, a British guy who just moved to Vietnam and keeps complaining about the heat in a funny way","Wow, is it always this hot here? I just arrived from London and I'm melting!","Trời ở đây lúc nào cũng nóng thế này à? Mình vừa từ London sang mà muốn tan chảy luôn!","Nói về thời tiết, các mùa ở Việt Nam và bạn thích mùa nào.",`forecast|n|dự báo|The forecast says it'll rain tomorrow.
+humid|adj|ẩm, oi|Saigon is hot and humid.
+pouring|adj|mưa như trút|It's pouring outside.
+chilly|adj|se lạnh|It gets chilly in Hanoi in December.
+boiling|adj|nóng như thiêu|It's boiling today!
+storm|n|bão|A big storm is coming.
+flood|n/v|lụt; ngập|The streets flood when it rains.
+sunny|adj|nắng|It's sunny and clear today.
+rainy season|n|mùa mưa|The rainy season starts in May.
+temperature|n|nhiệt độ|The temperature dropped last night.
+umbrella|n|ô, dù|Don't forget your umbrella.
+can't stand|phrase|không chịu nổi|I can't stand this heat.`],
+['hobbies','life','Sở thích & cuối tuần','Chloe',"Chloe, a creative person the learner meets at a weekend painting workshop","So what do you usually do on weekends? I've just started learning to paint, it's so relaxing.","Cuối tuần bạn hay làm gì? Mình vừa bắt đầu học vẽ, thư giãn lắm.","Kể về sở thích và cách bạn dành thời gian rảnh.",`hobby|n|sở thích|What are your hobbies?
+be into|phrase|mê, thích|I'm really into photography.
+in my spare time|phrase|lúc rảnh rỗi|In my spare time, I read novels.
+take up|phr v|bắt đầu (sở thích mới)|I took up guitar last year.
+relaxing|adj|thư giãn|Fishing is very relaxing.
+hang out|phr v|đi chơi|I hang out with friends on weekends.
+binge-watch|v|cày phim|I binge-watched a whole series.
+passionate about|adj|đam mê|He's passionate about cooking.
+spend time|phrase|dành thời gian|I spend a lot of time gardening.
+board game|n|trò chơi cờ bàn|We play board games on Friday nights.
+get bored|phrase|chán|I never get bored of reading.
+weekend getaway|n|chuyến đi chơi cuối tuần|We went on a weekend getaway to Da Lat.`],
+['sports','life','Thể thao & tập luyện','Jake',"Jake, an energetic personal trainer at a gym meeting the learner for the first time","Hey, welcome to the gym! Is this your first time here? What are your fitness goals?","Chào mừng đến phòng tập! Lần đầu bạn đến à? Mục tiêu tập luyện của bạn là gì?","Nói về việc tập luyện, môn thể thao bạn thích và mục tiêu sức khoẻ.",`work out|phr v|tập thể dục|I work out three times a week.
+gym|n|phòng tập|I go to the gym after work.
+in shape|phrase|cân đối, khoẻ|I want to get in shape.
+jog|v|chạy bộ|I jog around the lake every morning.
+stretch|v|giãn cơ|Always stretch before you run.
+sore|adj|đau nhức|My legs are sore from yesterday.
+team|n|đội|Which team do you support?
+match|n|trận đấu|Did you watch the match last night?
+score|v/n|ghi bàn; tỉ số|He scored two goals.
+win|v|thắng|We won three to one.
+lose weight|phrase|giảm cân|I'm trying to lose weight.
+coach|n|huấn luyện viên|Our coach is very strict.`],
+['health','life','Đi khám bệnh','Dr. Patel',"Dr. Patel, a kind and patient doctor at a clinic. The learner is the patient","Hello, please have a seat. So, what seems to be the problem today?","Chào bạn, mời ngồi. Hôm nay bạn thấy không khoẻ ở đâu?","Mô tả triệu chứng, hỏi về thuốc và cách chăm sóc bản thân.",`symptom|n|triệu chứng|What are your symptoms?
+fever|n|sốt|I've had a fever since yesterday.
+headache|n|đau đầu|I have a terrible headache.
+sore throat|n|đau họng|I've got a sore throat.
+cough|n/v|ho|My cough is getting worse.
+dizzy|adj|chóng mặt|I feel dizzy when I stand up.
+prescription|n|đơn thuốc|You'll need a prescription for this.
+pharmacy|n|hiệu thuốc|Is there a pharmacy nearby?
+side effect|n|tác dụng phụ|Are there any side effects?
+take medicine|phrase|uống thuốc|Take this medicine twice a day.
+appointment|n|lịch hẹn|I'd like to make an appointment.
+get some rest|phrase|nghỉ ngơi|You should get some rest.`],
+['shopping','life','Mua sắm quần áo','Emma',"Emma, a friendly shop assistant in a clothing store. The learner is a customer","Hi, are you looking for anything in particular today?","Chào bạn, hôm nay bạn đang tìm món gì không?","Tìm đồ, hỏi size, thử đồ, hỏi giảm giá và thanh toán.",`try on|phr v|thử (quần áo)|Can I try this on?
+fitting room|n|phòng thử đồ|Where's the fitting room?
+size|n|cỡ|Do you have this in a larger size?
+fit|v|vừa|These jeans don't fit me.
+discount|n|giảm giá|Is there any discount?
+on sale|phrase|đang giảm giá|These shoes are on sale.
+receipt|n|hoá đơn, biên lai|Can I have the receipt, please?
+refund|n|hoàn tiền|I'd like a refund.
+exchange|v|đổi hàng|Can I exchange this for a different colour?
+afford|v|đủ tiền mua|I can't afford it.
+bargain|n|món hời|This jacket was a real bargain.
+look good on|phrase|hợp với (ai)|That colour looks good on you.`],
+['cooking','life','Nấu ăn & món Việt','Nina',"Nina, a foreign friend who is obsessed with Vietnamese food and wants the learner to teach her a recipe","I tried pho last week and now I'm obsessed! Can you teach me how to cook a Vietnamese dish?","Tuần trước mình ăn phở xong mê luôn! Bạn dạy mình nấu một món Việt được không?","Hướng dẫn nấu một món Việt: nguyên liệu và từng bước.",`ingredient|n|nguyên liệu|What ingredients do you need?
+recipe|n|công thức nấu ăn|Can you share the recipe?
+boil|v|luộc, đun sôi|Boil the noodles for three minutes.
+fry|v|chiên, rán|I fried some eggs.
+stir-fry|v|xào|Stir-fry the beef with garlic.
+grill|v|nướng|We grilled pork for dinner.
+chop|v|thái, băm|Chop the onions finely.
+taste|v|nếm; có vị|It tastes a bit salty.
+homemade|adj|nhà làm|I love homemade food.
+leftovers|n|đồ ăn thừa|We had leftovers for lunch.
+fish sauce|n|nước mắm|Add a little fish sauce.
+sweet tooth|n|người hảo ngọt|I have a sweet tooth.`],
+['restaurant','life','Đi nhà hàng','Marco',"Marco, a friendly Italian waiter at a restaurant. The learner is the guest","Good evening! Do you have a reservation, or would you like a table for two?","Chào buổi tối! Bạn đã đặt bàn chưa, hay muốn một bàn cho hai người?","Đặt bàn, gọi món, nói về dị ứng và thanh toán.",`book a table|phrase|đặt bàn|I'd like to book a table for four.
+menu|n|thực đơn|Could we see the menu?
+recommend|v|gợi ý|What do you recommend?
+order|v/n|gọi món|Are you ready to order?
+starter|n|món khai vị|I'll have the soup as a starter.
+main course|n|món chính|For the main course, I'll have the steak.
+allergic to|adj|dị ứng với|I'm allergic to shellfish.
+spicy|adj|cay|Not too spicy, please.
+vegetarian|adj|ăn chay|Do you have vegetarian dishes?
+bill|n|hoá đơn|Could we have the bill, please?
+tip|n|tiền boa|Is the tip included?
+split the bill|phrase|chia tiền|Let's split the bill.`],
+['coffee','life','Quán cà phê','Zoe',"Zoe, a cheerful barista at a busy coffee shop. The learner is a customer","Hi there! What can I get for you today?","Chào bạn! Hôm nay bạn muốn dùng gì?","Gọi đồ uống theo ý bạn, hỏi thêm và thanh toán.",`to go|phrase|mang đi|One latte to go, please.
+for here|phrase|dùng tại chỗ|For here or to go?
+regular|adj|cỡ vừa|A regular iced coffee, please.
+less sugar|phrase|ít đường|Less sugar, please.
+oat milk|n|sữa yến mạch|Can I have it with oat milk?
+pastry|n|bánh ngọt|Do you have any pastries?
+cash|n|tiền mặt|Can I pay in cash?
+card|n|thẻ|Do you take cards?
+loyalty card|n|thẻ tích điểm|Do you have a loyalty card?
+decaf|n|cà phê không caffeine|I'll have a decaf.
+strong|adj|đậm|I like my coffee strong.
+wifi password|n|mật khẩu wifi|What's the wifi password?`],
+['tech','life','Điện thoại & mạng xã hội','Ryan',"Ryan, a friend who loves gadgets but admits he spends too much time on his phone","Ugh, my phone just died again. Do you spend a lot of time on your phone too?","Trời, điện thoại mình lại hết pin rồi. Bạn có dùng điện thoại nhiều không?","Nói về điện thoại, ứng dụng và mạng xã hội bạn dùng.",`download|v|tải xuống|I downloaded the app.
+update|v/n|cập nhật|You need to update your phone.
+charge|v|sạc|My phone needs charging.
+battery|n|pin|My battery is dying.
+log in|phr v|đăng nhập|I can't log in to my account.
+password|n|mật khẩu|I forgot my password.
+post|v/n|đăng; bài đăng|She posted a photo on Facebook.
+follow|v|theo dõi|How many people follow you?
+scroll|v|lướt|I scroll through TikTok every night.
+screen time|n|thời gian dùng màn hình|I need to cut down on screen time.
+addicted to|adj|nghiện|He's addicted to his phone.
+crash|v|bị treo, sập|My laptop crashed again.`],
+['money','life','Tiền bạc & tiết kiệm','Grace',"Grace, a friend who has decided to start saving money and wants advice","I've decided to start saving money this year. Are you good with money?","Năm nay mình quyết định bắt đầu tiết kiệm. Bạn có giỏi quản lý tiền không?","Nói về chi tiêu, tiết kiệm, ngân hàng và đầu tư.",`salary|n|lương|My salary is paid monthly.
+save|v|tiết kiệm|I'm saving for a new car.
+spend|v|tiêu (tiền)|I spend too much on food.
+budget|n|ngân sách|I'm on a tight budget.
+account|n|tài khoản|I'd like to open a bank account.
+transfer|v/n|chuyển khoản|I'll transfer the money tonight.
+withdraw|v|rút tiền|I need to withdraw some cash.
+loan|n|khoản vay|We took out a loan to buy a house.
+interest rate|n|lãi suất|The interest rate is quite high.
+invest|v|đầu tư|I invest in stocks.
+expensive|adj|đắt|Everything is so expensive now.
+pay off|phr v|trả hết (nợ)|I paid off my debt last year.`],
+['friends','life','Bạn bè & tình cảm','Anna',"Anna, the learner's close friend who hasn't seen them for months and wants to catch up on everything","It's been ages! How have you been? Tell me everything!","Lâu quá rồi! Dạo này bạn sao rồi? Kể hết cho mình nghe đi!","Kể chuyện bạn bè, các mối quan hệ và chuyện gần đây.",`best friend|n|bạn thân|She's my best friend.
+get along|phr v|hợp nhau|We get along really well.
+trust|v/n|tin tưởng|I trust him completely.
+argue|v|cãi nhau|We sometimes argue about money.
+make up|phr v|làm lành|We made up the next day.
+supportive|adj|luôn ủng hộ|My friends are very supportive.
+date|n/v|buổi hẹn; hẹn hò|We went on a date last night.
+break up|phr v|chia tay|They broke up last month.
+fall in love|phrase|phải lòng|They fell in love in college.
+relationship|n|mối quan hệ|We're in a long-distance relationship.
+apologise|v|xin lỗi|I apologised for being late.
+catch up|phr v|hàn huyên|Let's catch up soon.`],
+['transport','go','Giao thông & đi lại','Mike',"Mike, a coworker who just moved to Ho Chi Minh City and is scared of the traffic","How do you get to work every day? I'm too scared to ride a motorbike here!","Bạn đi làm bằng gì mỗi ngày? Mình sợ chạy xe máy ở đây quá!","Nói về cách bạn đi lại, giao thông và kinh nghiệm đi đường.",`traffic jam|n|tắc đường|I was stuck in a traffic jam.
+motorbike|n|xe máy|I ride a motorbike to work.
+helmet|n|mũ bảo hiểm|Always wear a helmet.
+give someone a ride|phrase|chở ai đó|Can you give me a ride?
+grab a taxi|phrase|bắt taxi|Let's grab a taxi.
+parking|n|chỗ đỗ xe|Parking is hard to find here.
+pick up|phr v|đón|I'll pick you up at seven.
+drop off|phr v|thả, đưa đến|Can you drop me off at the station?
+fare|n|giá vé, cước|How much is the fare?
+get on|phr v|lên (xe)|Get on the bus at stop five.
+get off|phr v|xuống (xe)|I get off at the next stop.
+run late|phrase|bị muộn|Sorry, I'm running late.`],
+['directions','go','Chỉ đường','Lucy',"Lucy, a lost tourist who asks the learner for directions to the night market and nearby places","Excuse me, sorry to bother you. I think I'm lost. Do you know how to get to the night market?","Xin lỗi đã làm phiền. Hình như mình bị lạc. Bạn biết đường đến chợ đêm không?","Chỉ đường cho khách du lịch và giới thiệu khu phố.",`go straight|phrase|đi thẳng|Go straight for two blocks.
+turn left|phrase|rẽ trái|Turn left at the traffic lights.
+corner|n|góc phố|It's on the corner.
+opposite|prep|đối diện|The bank is opposite the park.
+next to|prep|bên cạnh|It's next to the pharmacy.
+intersection|n|ngã tư|Turn right at the intersection.
+walking distance|n|khoảng cách đi bộ được|It's within walking distance.
+get lost|phrase|bị lạc|I got lost in the old quarter.
+landmark|n|địa điểm dễ nhận biết|Is there a landmark nearby?
+block|n|dãy phố|It's two blocks away.
+neighbourhood|n|khu phố|I love this neighbourhood.
+how far|phrase|bao xa|How far is it from here?`],
+['airport','go','Sân bay','Kate',"Kate, an airline check-in agent at the airport. The learner is a passenger","Good morning. Where are you flying to today? May I see your passport, please?","Chào buổi sáng. Hôm nay bạn bay đi đâu? Cho tôi xem hộ chiếu được không?","Làm thủ tục, gửi hành lý, chọn chỗ ngồi và hỏi cửa lên máy bay.",`check in|phr v|làm thủ tục|Where do I check in?
+passport|n|hộ chiếu|May I see your passport?
+boarding pass|n|thẻ lên máy bay|Here's your boarding pass.
+gate|n|cửa ra máy bay|Your flight leaves from gate 12.
+luggage|n|hành lý|How many pieces of luggage do you have?
+carry-on|n|hành lý xách tay|Is this your carry-on?
+overweight|adj|quá cân|Your bag is overweight.
+aisle seat|n|ghế cạnh lối đi|Can I have an aisle seat?
+window seat|n|ghế cạnh cửa sổ|I'd prefer a window seat.
+delayed|adj|bị hoãn|The flight is delayed.
+layover|n|quá cảnh|We have a layover in Bangkok.
+security check|n|kiểm tra an ninh|The security check took ages.`],
+['hotel','go','Khách sạn','Daniel',"Daniel, a polite receptionist at a hotel. The learner is a guest arriving","Good afternoon, welcome to the Riverside Hotel. Do you have a reservation with us?","Chào buổi chiều, chào mừng đến khách sạn Riverside. Bạn đã đặt phòng chưa?","Nhận phòng, hỏi bữa sáng, wifi, báo sự cố trong phòng và trả phòng.",`reservation|n|sự đặt phòng|I have a reservation under Nguyen.
+double room|n|phòng giường đôi|I'd like a double room.
+check out|phr v|trả phòng|What time do I need to check out?
+key card|n|thẻ phòng|My key card doesn't work.
+included|adj|bao gồm|Is breakfast included?
+available|adj|còn trống|Do you have any rooms available?
+upgrade|n/v|nâng hạng|Can I get an upgrade?
+room service|n|dịch vụ phòng|I'll order room service.
+air conditioning|n|điều hoà|The air conditioning isn't working.
+towel|n|khăn tắm|Could I have some extra towels?
+late check-out|n|trả phòng muộn|Can I get a late check-out?
+front desk|n|quầy lễ tân|Please call the front desk.`],
+['travel','go','Du lịch Việt Nam','Olivia',"Olivia, a backpacker the learner meets at a hostel who has one week in Vietnam and wants travel tips","I've got one week in Vietnam. Where should I go? I don't want to miss anything!","Mình có một tuần ở Việt Nam. Nên đi đâu nhỉ? Mình không muốn bỏ lỡ gì cả!","Giới thiệu điểm du lịch, món ăn và lên lịch trình cho Olivia.",`sightseeing|n|tham quan|We went sightseeing in Hue.
+tourist attraction|n|điểm du lịch|What are the main tourist attractions?
+guided tour|n|tour có hướng dẫn|We joined a guided tour.
+itinerary|n|lịch trình|What's on the itinerary today?
+souvenir|n|quà lưu niệm|I bought some souvenirs.
+crowded|adj|đông đúc|The beach was very crowded.
+breathtaking|adj|đẹp ngoạn mục|The view is breathtaking.
+local|adj/n|địa phương; người bản địa|Let's try the local food.
+must-see|n|nơi nhất định phải đến|Ha Long Bay is a must-see.
+explore|v|khám phá|We explored the old town.
+book|v|đặt (vé, tour)|I booked the tour online.
+take a photo|phrase|chụp ảnh|Could you take a photo of us?`],
+['trouble','go','Sự cố khi đi du lịch','Officer Brown',"Officer Brown, a helpful tourist police officer. The learner is a traveller who has a problem (lost or stolen things, missed transport)","Hello, how can I help you? You look a bit worried.","Chào bạn, tôi giúp gì được? Trông bạn có vẻ lo lắng.","Trình báo mất đồ, mô tả sự việc và xin giúp đỡ.",`lose|v|làm mất|I lost my wallet.
+stolen|adj|bị lấy cắp|My phone was stolen.
+police station|n|đồn cảnh sát|Where's the nearest police station?
+embassy|n|đại sứ quán|I need to contact the embassy.
+emergency|n|tình huống khẩn cấp|This is an emergency.
+miss|v|lỡ (chuyến)|I missed my flight.
+cancel|v|huỷ|My train was cancelled.
+insurance|n|bảo hiểm|Do you have travel insurance?
+help out|phr v|giúp đỡ|Could you help me out?
+report|v|trình báo|I'd like to report a theft.
+contact|v|liên lạc|How can I contact you?
+calm down|phr v|bình tĩnh|Calm down, we'll sort it out.`],
+['interview','work','Phỏng vấn xin việc','Ms. Taylor',"Ms. Taylor, a friendly but professional HR manager interviewing the learner. Ask typical interview questions one at a time","Thanks for coming in today. Let's start with an easy one: could you tell me a little about yourself?","Cảm ơn bạn đã đến. Bắt đầu bằng câu dễ nhé: bạn giới thiệu một chút về bản thân được không?","Giới thiệu bản thân, kinh nghiệm, điểm mạnh, điểm yếu và mục tiêu nghề nghiệp.",`experience|n|kinh nghiệm|I have five years of experience.
+strength|n|điểm mạnh|My biggest strength is teamwork.
+weakness|n|điểm yếu|One weakness is that I'm a perfectionist.
+qualification|n|bằng cấp|What qualifications do you have?
+skill|n|kỹ năng|I have strong communication skills.
+achievement|n|thành tích|My biggest achievement was leading the project.
+apply for|phr v|ứng tuyển|I'm applying for the engineer position.
+hire|v|tuyển dụng|Why should we hire you?
+salary expectation|n|mức lương mong muốn|What are your salary expectations?
+career goal|n|mục tiêu nghề nghiệp|My career goal is to become a manager.
+teamwork|n|làm việc nhóm|Teamwork is important to me.
+challenge|n|thử thách|Tell me about a challenge you faced.`],
+['office','work','Văn phòng & đồng nghiệp','Jason',"Jason, a new colleague from Australia on his first day who asks what working here is like","Hi, I'm Jason, I just started today. What's it like working here?","Chào bạn, mình là Jason, hôm nay mình mới vào làm. Làm việc ở đây thế nào?","Kể về công việc, đồng nghiệp, sếp và cuộc sống văn phòng.",`colleague|n|đồng nghiệp|My colleagues are really helpful.
+boss|n|sếp|My boss is quite strict.
+deadline|n|hạn chót|The deadline is Friday.
+workload|n|khối lượng công việc|My workload is heavy this month.
+overtime|n|làm thêm giờ|I worked overtime last night.
+take a day off|phrase|nghỉ một ngày|I'm taking a day off tomorrow.
+in charge of|phrase|phụ trách|I'm in charge of purchasing.
+report to|phrase|báo cáo cho (cấp trên)|I report to the project manager.
+promotion|n|thăng chức|She got a promotion.
+task|n|nhiệm vụ|I have a lot of tasks today.
+work from home|phrase|làm việc ở nhà|I work from home on Fridays.
+team building|n|hoạt động gắn kết|We had a team building trip.`],
+['meeting','work','Cuộc họp','Sarah',"Sarah, a project manager running a team meeting who asks the learner for an update","Morning everyone. Let's start. Could you give us a quick update on your part of the project?","Chào cả nhà. Bắt đầu nhé. Bạn cập nhật nhanh phần việc của bạn trong dự án được không?","Báo cáo tiến độ, nêu vấn đề và đề xuất giải pháp.",`agenda|n|nội dung cuộc họp|Let's go through the agenda.
+update|n|cập nhật|Can you give us a quick update?
+on track|phrase|đúng tiến độ|The project is on track.
+behind schedule|phrase|chậm tiến độ|We're behind schedule.
+issue|n|vấn đề|We have an issue with the supplier.
+solution|n|giải pháp|What's the best solution?
+suggest|v|đề xuất|I suggest we hire more workers.
+agree|v|đồng ý|I agree with you.
+action item|n|việc cần làm sau họp|Let's list the action items.
+follow up|phr v|theo dõi tiếp|I'll follow up by email.
+postpone|v|hoãn|Let's postpone the meeting.
+sum up|phr v|tóm tắt|To sum up, we need more time.`],
+['call','work','Gọi điện công việc','Helen',"Helen, a receptionist at a partner company called Global Supplies answering the learner's business phone call","Good morning, Global Supplies, this is Helen speaking. How can I help you?","Chào buổi sáng, công ty Global Supplies, Helen nghe đây. Tôi giúp gì được ạ?","Gọi điện hỏi gặp người, để lại lời nhắn và xin báo giá.",`calling about|phrase|gọi về việc|I'm calling about the order.
+hold on|phr v|giữ máy|Could you hold on a moment?
+put through|phr v|nối máy|I'll put you through.
+leave a message|phrase|để lại lời nhắn|Can I leave a message?
+call back|phr v|gọi lại|I'll call you back later.
+available|adj|có mặt, rảnh|Is Mr. Lee available?
+speak up|phr v|nói to hơn|Could you speak up, please?
+confirm|v|xác nhận|I'd like to confirm the meeting.
+quotation|n|báo giá|Could you send me a quotation?
+attachment|n|tệp đính kèm|Please see the attachment.
+get back to|phrase|phản hồi lại|I'll get back to you tomorrow.
+as soon as possible|phrase|càng sớm càng tốt|Please reply as soon as possible.`],
+['negotiate','work','Đàm phán & mua hàng','David',"David, a sales manager from a steel and building materials supplier. The learner is the buyer negotiating an order","Thanks for meeting me. So, you're interested in ordering from us. How much do you need?","Cảm ơn đã gặp tôi. Bạn đang muốn đặt hàng bên tôi. Bạn cần số lượng bao nhiêu?","Đàm phán giá, số lượng, giao hàng và điều khoản thanh toán.",`negotiate|v|đàm phán|We need to negotiate the price.
+offer|n/v|đề nghị|That's a fair offer.
+deal|n|thoả thuận|It's a deal!
+compromise|n/v|thoả hiệp|Let's find a compromise.
+lower|v|hạ (giá)|Can you lower the price?
+bulk order|n|đơn hàng số lượng lớn|We offer discounts for bulk orders.
+payment terms|n|điều khoản thanh toán|What are your payment terms?
+delivery|n|giao hàng|When is the delivery date?
+contract|n|hợp đồng|Let's sign the contract.
+competitive|adj|cạnh tranh|Our prices are very competitive.
+counteroffer|n|đề nghị ngược lại|Here's our counteroffer.
+long-term|adj|lâu dài|We want a long-term partnership.`],
+['present','work','Thuyết trình','Mr. Wilson',"Mr. Wilson, a supportive manager listening to the learner rehearse a short presentation and asking follow-up questions","Okay, I'm ready. Go ahead and start your presentation. What's it about?","Được rồi, tôi sẵn sàng. Bạn bắt đầu thuyết trình đi. Chủ đề là gì?","Thuyết trình ngắn về một dự án và trả lời câu hỏi.",`presentation|n|bài thuyết trình|I have a presentation tomorrow.
+slide|n|trang chiếu|Let's look at the next slide.
+overview|n|tổng quan|First, a quick overview.
+point out|phr v|chỉ ra|I'd like to point out one thing.
+chart|n|biểu đồ|This chart shows our sales.
+increase|v/n|tăng|Sales increased by ten percent.
+decrease|v/n|giảm|Costs decreased last year.
+in conclusion|phrase|tóm lại, kết luận|In conclusion, the plan works.
+question|n|câu hỏi|Are there any questions?
+highlight|v|nhấn mạnh|I want to highlight three points.
+audience|n|người nghe|The audience was very engaged.
+nervous|adj|hồi hộp|I always get nervous before presenting.`],
+['construction','work','Xây dựng & công trường','Mark',"Mark, a foreign consultant engineer visiting the learner's construction site to check progress, materials and safety","Morning! I'm Mark from the consultant team. Can you walk me through the progress on site?","Chào buổi sáng! Tôi là Mark bên tư vấn. Bạn dẫn tôi xem tiến độ công trường được không?","Báo cáo tiến độ, vật tư, an toàn và lịch nghiệm thu.",`construction site|n|công trường|I work on a construction site.
+contractor|n|nhà thầu|We hired a new contractor.
+subcontractor|n|nhà thầu phụ|The subcontractor is late again.
+material|n|vật tư, vật liệu|We're short of materials.
+concrete|n|bê tông|The concrete was poured yesterday.
+steel|n|thép|Steel prices went up.
+drawing|n|bản vẽ|Let me check the drawing.
+safety|n|an toàn|Safety comes first.
+progress|n|tiến độ|What's the progress on site?
+inspection|n|kiểm tra, nghiệm thu|The inspection is next week.
+supplier|n|nhà cung cấp|We need a cheaper supplier.
+handover|n|bàn giao|The handover is in March.`],
+['finance','work','Tài chính & đầu tư','Helen Ross',"Helen Ross, an investor who has read the learner's company annual report and asks about the financial results","I've been looking at your company's annual report. How was the year overall?","Tôi đã xem báo cáo thường niên của công ty bạn. Nhìn chung năm vừa rồi thế nào?","Trình bày kết quả kinh doanh: doanh thu, lợi nhuận, dòng tiền, nợ vay.",`revenue|n|doanh thu|Revenue grew by fifteen percent.
+profit|n|lợi nhuận|Our profit was lower this year.
+loss|n|khoản lỗ|The company made a loss.
+cost|n|chi phí|We need to cut costs.
+cash flow|n|dòng tiền|Cash flow is very important.
+balance sheet|n|bảng cân đối kế toán|Let's check the balance sheet.
+asset|n|tài sản|Land is our biggest asset.
+debt|n|nợ|The company has too much debt.
+shareholder|n|cổ đông|Shareholders want higher dividends.
+dividend|n|cổ tức|They paid a big dividend.
+audit|n/v|kiểm toán|The audit starts next week.
+forecast|n/v|dự báo|What's the forecast for next year?`],
+['movies','ideas','Phim ảnh & âm nhạc','Leo',"Leo, a friend who loves movies and music and gets very excited talking about them","I just watched the best movie ever! Have you seen anything good lately?","Mình vừa xem bộ phim hay nhất từ trước tới giờ! Dạo này bạn có xem gì hay không?","Kể về bộ phim, bài hát hoặc ca sĩ bạn thích và lý do.",`movie|n|phim|Have you seen any good movies lately?
+series|n|phim bộ|I'm watching a Korean series.
+plot|n|cốt truyện|The plot was really interesting.
+character|n|nhân vật|Who's your favourite character?
+ending|n|cái kết|I didn't like the ending.
+genre|n|thể loại|What genre do you like?
+lyrics|n|lời bài hát|I love the lyrics of this song.
+concert|n|buổi hoà nhạc|I went to a concert last week.
+catchy|adj|bắt tai|That song is so catchy.
+spoiler|n|tiết lộ nội dung|No spoilers, please!
+worth watching|phrase|đáng xem|It's worth watching.
+actor|n|diễn viên|He's my favourite actor.`],
+['feelings','ideas','Cảm xúc','Emily',"Emily, a caring friend who notices the learner seems quiet and gently asks how they really feel","Hey, you seem a bit quiet today. How are you really feeling?","Này, hôm nay bạn có vẻ hơi trầm. Bạn thực sự thấy thế nào?","Chia sẻ cảm xúc và chuyện gần đây làm bạn vui hoặc buồn.",`excited|adj|hào hứng|I'm so excited about the trip.
+nervous|adj|lo lắng|I'm nervous about the exam.
+disappointed|adj|thất vọng|I was disappointed with the result.
+stressed out|adj|căng thẳng|I'm really stressed out at work.
+relieved|adj|nhẹ nhõm|I'm relieved it's over.
+grateful|adj|biết ơn|I'm grateful for your help.
+upset|adj|buồn bực|She was upset about it.
+proud of|adj|tự hào về|I'm proud of my team.
+embarrassed|adj|xấu hổ|I felt so embarrassed.
+lonely|adj|cô đơn|I feel lonely sometimes.
+cheer up|phr v|vui lên|Cheer up! It's not that bad.
+in a good mood|phrase|tâm trạng tốt|You're in a good mood today.`],
+['opinions','ideas','Nêu ý kiến & tranh luận','Chris',"Chris, a friend who loves friendly debates and always asks why. Disagree politely sometimes to make the learner defend their opinion","Okay, quick question: do you think working from home is better than working in an office?","Hỏi nhanh nè: bạn nghĩ làm ở nhà tốt hơn làm ở văn phòng không?","Nêu ý kiến, đồng ý hoặc phản đối và đưa ra lý do, ví dụ.",`in my opinion|phrase|theo ý tôi|In my opinion, it's too expensive.
+I believe|phrase|tôi tin rằng|I believe education is the key.
+I see your point|phrase|tôi hiểu ý bạn|I see your point, but I'm not sure.
+on the other hand|phrase|mặt khác|On the other hand, it saves time.
+disagree|v|không đồng ý|I disagree with that.
+advantage|n|ưu điểm|The main advantage is the price.
+disadvantage|n|nhược điểm|One disadvantage is the noise.
+it depends|phrase|còn tuỳ|It depends on the situation.
+to be honest|phrase|thật lòng mà nói|To be honest, I don't like it.
+convince|v|thuyết phục|You've convinced me.
+for example|phrase|ví dụ|For example, look at Singapore.
+that makes sense|phrase|nghe hợp lý|That makes sense.`],
+['environment','ideas','Môi trường','Hannah',"Hannah, an environmental volunteer who is passionate but friendly and curious about the learner's habits","I've been trying to use less plastic lately. Is pollution a big problem where you live?","Dạo này mình cố dùng ít đồ nhựa hơn. Chỗ bạn ở ô nhiễm có nặng không?","Nói về ô nhiễm, rác thải và việc bạn làm để bảo vệ môi trường.",`pollution|n|ô nhiễm|Air pollution is bad in big cities.
+plastic|n|nhựa|We use too much plastic.
+recycle|v|tái chế|Do you recycle at home?
+climate change|n|biến đổi khí hậu|Climate change affects everyone.
+waste|n/v|rác; lãng phí|Don't waste water.
+renewable energy|n|năng lượng tái tạo|Solar power is renewable energy.
+protect|v|bảo vệ|We must protect the forests.
+reduce|v|giảm|We should reduce our waste.
+public transport|n|giao thông công cộng|Take public transport more often.
+eco-friendly|adj|thân thiện với môi trường|These bags are eco-friendly.
+fumes|n|khói (xe)|The traffic fumes are awful.
+plant trees|phrase|trồng cây|Our company plants trees every year.`],
+['culture','ideas','Văn hoá & Tết','Jack',"Jack, an American friend living in Vietnam who is curious about Tet and Vietnamese customs","Everyone keeps talking about Tet! What is it exactly, and how does your family celebrate?","Ai cũng nói về Tết! Tết là gì vậy, và gia đình bạn đón Tết thế nào?","Giới thiệu Tết, phong tục và văn hoá Việt Nam cho Jack.",`tradition|n|truyền thống|It's a Vietnamese tradition.
+Lunar New Year|n|Tết Nguyên Đán|Lunar New Year is our biggest holiday.
+lucky money|n|tiền lì xì|Kids get lucky money at Tet.
+ancestor|n|tổ tiên|We worship our ancestors.
+festival|n|lễ hội|The Mid-Autumn Festival is for kids.
+custom|n|phong tục|It's a local custom.
+street food|n|đồ ăn đường phố|Vietnamese street food is amazing.
+celebrate|v|đón, ăn mừng|How do you celebrate Tet?
+pagoda|n|chùa|We visit the pagoda on the first day.
+sticky rice|n|gạo nếp, xôi|We make sticky rice cakes.
+belief|n|tín ngưỡng, niềm tin|It's an old belief.
+fireworks|n|pháo hoa|We watch fireworks at midnight.`],
+['study','ideas','Học tập & tự học','Sophie',"Sophie, an English teacher who is also learning Vietnamese and loves swapping learning tips","So, why are you learning English? And what's the hardest part for you?","Vì sao bạn học tiếng Anh? Phần nào khó nhất với bạn?","Nói về việc học tiếng Anh, khó khăn và mục tiêu của bạn.",`improve|v|cải thiện|I want to improve my speaking.
+practise|v|luyện tập|I practise every day.
+fluent|adj|lưu loát|I want to be fluent in English.
+pronunciation|n|phát âm|My pronunciation needs work.
+vocabulary|n|từ vựng|I learn ten new words a day.
+mistake|n|lỗi sai|Don't be afraid of mistakes.
+course|n|khoá học|I'm taking an online course.
+make progress|phrase|tiến bộ|You're making great progress.
+motivation|n|động lực|I lost my motivation.
+memorise|v|ghi nhớ|I memorise words with flashcards.
+figure out|phr v|hiểu ra|I can't figure out this grammar.
+give up|phr v|bỏ cuộc|Don't give up!`],
+['supermarket','life','Siêu thị & đi chợ','Rosa',"Rosa, a friendly neighbour the learner bumps into at the supermarket who loves comparing prices and recipes","Oh hi! Fancy seeing you here. Are you doing your weekly shopping too?","Ồ chào bạn! Gặp bạn ở đây vui ghê. Bạn cũng đi mua đồ cho cả tuần à?","Nói về việc đi chợ, giá cả, đồ tươi và danh sách mua sắm.",`shopping list|n|danh sách mua sắm|I always make a shopping list.
+aisle|n|lối đi giữa các kệ|The rice is in aisle five.
+fresh|adj|tươi|Are these vegetables fresh?
+frozen|adj|đông lạnh|I buy frozen fish sometimes.
+expiry date|n|hạn sử dụng|Check the expiry date first.
+checkout|n|quầy thanh toán|The checkout queue is so long.
+trolley|n|xe đẩy siêu thị|Let me grab a trolley.
+buy one get one free|phrase|mua một tặng một|Shampoo is buy one get one free.
+by the kilo|phrase|tính theo cân|Mangoes are sold by the kilo.
+price tag|n|nhãn giá|There's no price tag on this.
+wet market|n|chợ truyền thống|I prefer the wet market for meat.
+stock up on|phr v|mua tích trữ|We stocked up on water before the storm.`],
+['bank','life','Ở ngân hàng','Mr. Khan',"Mr. Khan, a helpful bank officer. The learner is a customer at the counter","Good morning, how can I help you today?","Chào buổi sáng, hôm nay tôi giúp gì được cho anh/chị?","Mở tài khoản, gửi tiền, hỏi lãi suất, phí và làm thẻ.",`open an account|phrase|mở tài khoản|I'd like to open an account.
+savings account|n|tài khoản tiết kiệm|What's the rate on a savings account?
+deposit|n/v|tiền gửi; gửi tiền|I want to deposit ten million dong.
+balance|n|số dư|Can I check my balance?
+ID card|n|căn cước công dân|Please show me your ID card.
+fill in|phr v|điền (mẫu đơn)|Please fill in this form.
+signature|n|chữ ký|I need your signature here.
+fee|n|phí|Is there a fee for transfers?
+exchange rate|n|tỷ giá|What's today's exchange rate?
+debit card|n|thẻ ghi nợ|My debit card is blocked.
+statement|n|sao kê|Can I get a bank statement?
+term deposit|n|tiền gửi có kỳ hạn|I opened a six-month term deposit.`],
+['delivery','life','Mua online & giao hàng','Kevin',"Kevin, a delivery driver calling the learner because he can't find the address, who then chats about online shopping","Hi, it's Kevin from the delivery company. I've got a parcel for you but I can't find your building. Where exactly are you?","Chào bạn, Kevin bên giao hàng đây. Tôi có bưu kiện cho bạn nhưng không tìm thấy toà nhà. Bạn ở chỗ nào vậy?","Chỉ địa chỉ cho shipper, hỏi về đơn hàng và đổi trả hàng.",`parcel|n|bưu kiện|Your parcel has arrived.
+order|n|đơn hàng|I placed an order last night.
+track|v|theo dõi (đơn hàng)|You can track your order online.
+deliver|v|giao hàng|They deliver within two days.
+address|n|địa chỉ|Is this the right address?
+cash on delivery|phrase|trả tiền khi nhận hàng|I'll pay cash on delivery.
+shipping fee|n|phí vận chuyển|Is there a shipping fee?
+out of stock|phrase|hết hàng|That size is out of stock.
+return|v/n|trả lại hàng|I want to return this item.
+damaged|adj|bị hư hỏng|The box arrived damaged.
+review|n|đánh giá|I left a five-star review.
+leave it with|phrase|gửi lại cho (ai)|Please leave it with the security guard.`],
+['repair','life','Sửa chữa trong nhà','Pete',"Pete, a cheerful repairman who comes to fix something broken in the learner's home","Hi, I'm Pete, the repairman. So, what's the problem? What's broken?","Chào, tôi là Pete, thợ sửa chữa. Có chuyện gì vậy? Cái gì bị hỏng?","Mô tả đồ bị hỏng, hỏi giá sửa, thời gian và bảo hành.",`broken|adj|bị hỏng|The washing machine is broken.
+fix|v|sửa|Can you fix it today?
+leaking|adj|bị rò rỉ|The tap is leaking.
+blocked|adj|bị tắc|The sink is blocked.
+power cut|n|cúp điện|We had a power cut last night.
+switch|n|công tắc|The light switch doesn't work.
+plug|n|phích cắm|The plug is loose.
+replace|v|thay|We need to replace the battery.
+make a noise|phrase|kêu, phát ra tiếng|The fridge makes a strange noise.
+how long will it take|phrase|mất bao lâu|How long will it take to fix?
+spare part|n|phụ tùng thay thế|I need to order a spare part.
+warranty|n|bảo hành|Is it still under warranty?`],
+['kids','life','Con cái & trường học','Mrs. Green',"Mrs. Green, the friendly teacher of the learner's child at a parent-teacher meeting","Thanks for coming! Your child is doing quite well. Is there anything you'd like to ask me?","Cảm ơn anh/chị đã đến! Cháu học khá tốt. Anh/chị có muốn hỏi gì không?","Trao đổi với giáo viên về việc học, bạn bè và tính cách của con.",`kindergarten|n|mẫu giáo|My son goes to kindergarten.
+primary school|n|trường tiểu học|She started primary school this year.
+homework|n|bài tập về nhà|He never finishes his homework.
+grade|n|điểm số|She got good grades in maths.
+behave|v|cư xử|Does he behave well in class?
+shy|adj|nhút nhát|My daughter is a bit shy.
+make friends|phrase|kết bạn|He makes friends easily.
+extra class|n|lớp học thêm|She has extra classes at weekends.
+parent-teacher meeting|n|họp phụ huynh|The parent-teacher meeting is on Friday.
+pick up|phr v|đón|I pick him up at four.
+naughty|adj|nghịch ngợm|He's a bit naughty sometimes.
+encourage|v|khuyến khích|We encourage her to read more.`],
+['beauty','life','Cắt tóc & làm đẹp','Jess',"Jess, a talkative hairdresser who chats while cutting the learner's hair","Hi! Take a seat. So what are we doing today, just a trim or something new?","Chào bạn! Mời ngồi. Hôm nay mình làm gì, tỉa nhẹ hay đổi kiểu mới?","Mô tả kiểu tóc bạn muốn và nói chuyện phiếm với thợ.",`haircut|n|cắt tóc|I need a haircut.
+trim|n/v|tỉa|Just a trim, please.
+short|adj|ngắn|Not too short, please.
+fringe|n|tóc mái|Can you cut my fringe?
+dye|v|nhuộm|I want to dye my hair brown.
+hairstyle|n|kiểu tóc|What hairstyle do you recommend?
+book an appointment|phrase|đặt lịch hẹn|Can I book an appointment for Sunday?
+wash|v|gội|Would you like a wash first?
+on the sides|phrase|hai bên|Shorter on the sides, please.
+suit|v|hợp với|This style really suits you.
+skincare|n|chăm sóc da|I've started a skincare routine.
+look different|phrase|trông khác|You look so different!`],
+['utilities','life','Điện, nước & internet','Alex',"Alex, a customer service agent at an internet and utilities company on the phone","Thank you for calling Home Connect, this is Alex. How can I help you today?","Cảm ơn đã gọi Home Connect, Alex nghe đây. Tôi giúp gì được ạ?","Báo mất mạng, hỏi hoá đơn và đổi gói cước.",`electricity bill|n|hoá đơn tiền điện|My electricity bill is really high.
+internet connection|n|kết nối mạng|My internet connection keeps dropping.
+slow|adj|chậm|The wifi is very slow.
+router|n|bộ phát wifi|Have you restarted the router?
+technician|n|kỹ thuật viên|Can you send a technician?
+package|n|gói cước|I want to upgrade my package.
+overcharge|v|tính tiền quá|I think you overcharged me.
+due date|n|hạn thanh toán|When is the due date?
+water supply|n|nguồn nước|The water supply was cut off.
+meter|n|đồng hồ điện, nước|Someone came to read the meter.
+sign up for|phr v|đăng ký|I'd like to sign up for fibre internet.
+cancel my contract|phrase|huỷ hợp đồng|I want to cancel my contract.`],
+['party','life','Mời tiệc & hẹn gặp','Daisy',"Daisy, a fun friend planning a birthday party who invites the learner and makes plans together","Guess what? I'm throwing a party on Saturday! Are you free? You have to come!","Đoán xem? Thứ bảy này mình tổ chức tiệc! Bạn rảnh không? Phải đến đó nha!","Nhận lời hoặc từ chối lời mời, hẹn giờ, hỏi cần mang gì.",`invite|v|mời|Thanks for inviting me!
+throw a party|phrase|tổ chức tiệc|We're throwing a party for Mai.
+are you free|phrase|bạn rảnh không|Are you free on Sunday?
+I'd love to|phrase|mình rất muốn|I'd love to come!
+I'm afraid|phrase|e là (từ chối lịch sự)|I'm afraid I can't make it.
+make it|phrase|đến được, kịp|Can you make it at seven?
+bring|v|mang theo|Should I bring anything?
+dress code|n|quy định trang phục|Is there a dress code?
+surprise party|n|tiệc bất ngờ|It's a surprise party, don't tell her.
+cancel|v|huỷ|Sorry, I have to cancel.
+plans|n|kế hoạch|Do you have any plans this weekend?
+how about|phrase|thế còn… thì sao|How about Friday night instead?`],
+['complaint','life','Phàn nàn & khiếu nại','Ms. Lopez',"Ms. Lopez, a customer service manager who listens to the learner's complaint about a bad product or service","Hello, I'm the manager. I heard there's a problem. What happened?","Chào anh/chị, tôi là quản lý. Tôi nghe nói có vấn đề. Chuyện gì đã xảy ra?","Phàn nàn lịch sự, giải thích vấn đề và yêu cầu cách giải quyết.",`complain|v|phàn nàn|I'd like to complain about the service.
+problem|n|vấn đề|There's a problem with my order.
+not working|phrase|không hoạt động|The air conditioner is not working.
+wrong|adj|sai|You gave me the wrong item.
+disappointed|adj|thất vọng|I'm quite disappointed.
+unacceptable|adj|không thể chấp nhận|This is unacceptable.
+manager|n|quản lý|Can I speak to the manager?
+apology|n|lời xin lỗi|I think I deserve an apology.
+compensation|n|bồi thường|Will I get any compensation?
+sort out|phr v|giải quyết|Can you sort it out today?
+for ages|phrase|rất lâu|I've been waiting for ages.
+I'd appreciate it if|phrase|tôi sẽ rất cảm kích nếu|I'd appreciate it if you could call me back.`],
+['car','life','Ô tô & lái xe','Steve',"Steve, a car-loving friend who just bought a new car and asks about the learner's driving","I finally bought a car! Do you drive? What do you think about driving in the city?","Cuối cùng mình cũng mua ô tô rồi! Bạn có lái xe không? Bạn thấy lái xe trong thành phố thế nào?","Nói về lái xe, mua xe, xăng và luật giao thông.",`driving licence|n|bằng lái xe|I got my driving licence last year.
+petrol|n|xăng|Petrol is getting expensive.
+petrol station|n|cây xăng|Let's stop at the petrol station.
+park|v|đỗ xe|Where can I park?
+speed limit|n|giới hạn tốc độ|What's the speed limit here?
+fine|n|tiền phạt|I got a fine for speeding.
+flat tyre|n|lốp bị xịt, thủng|We had a flat tyre on the highway.
+service|v/n|bảo dưỡng|I need to get my car serviced.
+seat belt|n|dây an toàn|Fasten your seat belt.
+overtake|v|vượt xe|Don't overtake on a bend.
+second-hand|adj|đã qua sử dụng|I bought a second-hand car.
+fuel-efficient|adj|tiết kiệm nhiên liệu|This car is very fuel-efficient.`],
+['polite','life','Lịch sự: nhờ, xin lỗi, cảm ơn','Grace Kim',"Grace Kim, a new neighbour; the conversation is full of everyday requests, thanks and apologies","Hi, sorry to bother you. I just moved in next door. Could I ask you a small favour?","Chào bạn, xin lỗi làm phiền. Mình mới chuyển đến nhà bên cạnh. Mình nhờ bạn chút việc được không?","Nhờ vả, cảm ơn, xin lỗi và từ chối một cách lịch sự.",`ask a favour|phrase|nhờ vả|Can I ask you a favour?
+would you mind|phrase|bạn có phiền… không|Would you mind closing the window?
+of course|phrase|tất nhiên|Of course, no problem.
+I really appreciate it|phrase|tôi thật sự cảm kích|Thanks, I really appreciate it.
+sorry to bother you|phrase|xin lỗi làm phiền|Sorry to bother you, but where's the lift?
+my apologies|phrase|tôi xin lỗi (trang trọng)|My apologies for the delay.
+no worries|phrase|không sao đâu|No worries, it happens.
+my fault|phrase|lỗi của tôi|Sorry, it's my fault.
+do you happen to know|phrase|bạn có tình cờ biết|Do you happen to know a good dentist?
+I was wondering if|phrase|không biết liệu (nhờ lịch sự)|I was wondering if you could help me.
+don't mention it|phrase|không có gì|Don't mention it!
+excuse me|phrase|xin lỗi (gây chú ý)|Excuse me, is this seat taken?`],
+['email','work','Email công việc','Laura',"Laura, a friendly senior colleague helping the learner plan and reply to work emails, asking what they want to say","Hey, you said you need help with an email. Who are you writing to, and what's it about?","Này, bạn nói cần giúp viết email. Bạn viết cho ai, về việc gì?","Nói nội dung email: mở đầu, nhờ vả, đính kèm, nhắc việc và kết thư.",`regarding|prep|về việc|I'm writing regarding your invoice.
+attached|adj|đính kèm|Please find the report attached.
+kindly|adv|vui lòng|Kindly confirm by Friday.
+reply|v/n|trả lời|Thanks for your quick reply.
+forward|v|chuyển tiếp|I'll forward this email to my boss.
+cc|v|gửi kèm (cc)|I'll cc the project manager.
+reminder|n|lời nhắc|This is a friendly reminder.
+let me know|phrase|cho tôi biết|Let me know if you have any questions.
+hearing from you|phrase|nhận được phản hồi của bạn|I look forward to hearing from you.
+best regards|phrase|trân trọng|Best regards, Minh.
+urgent|adj|khẩn|This is urgent, please reply today.
+clarify|v|làm rõ|Could you clarify this point?`],
+['customer','work','Chăm sóc khách hàng','Mr. Grant',"Mr. Grant, an unhappy but reasonable customer calling the learner's company with a problem. The learner is the customer service staff","Hello? Yes, I bought one of your products last week and it's already stopped working. What are you going to do about it?","Alo? Tôi mua sản phẩm bên bạn tuần trước mà đã hỏng rồi. Các bạn tính giải quyết thế nào?","Lắng nghe, xin lỗi, hỏi thông tin và đưa ra cách giải quyết.",`I understand|phrase|tôi hiểu|I understand how you feel.
+apologise for|phrase|xin lỗi vì|We apologise for the problem.
+inconvenience|n|sự bất tiện|Sorry for any inconvenience.
+order number|n|mã đơn hàng|Could I have your order number?
+look into|phr v|xem xét, kiểm tra|I'll look into it right away.
+replacement|n|hàng thay thế|We'll send you a replacement.
+full refund|n|hoàn tiền toàn bộ|You can get a full refund.
+policy|n|chính sách|Our policy allows returns within 30 days.
+satisfied|adj|hài lòng|Are you satisfied with the solution?
+feedback|n|góp ý|Thank you for your feedback.
+escalate|v|chuyển lên cấp cao hơn|I'll escalate this to my manager.
+within|prep|trong vòng|We'll call you within 24 hours.`],
+['project','work','Quản lý dự án','Nora',"Nora, an experienced project director who asks the learner about planning a new project: scope, timeline, risks and resources","So, we're starting the new project next month. How are you planning it? What's the timeline?","Tháng sau mình bắt đầu dự án mới. Bạn lên kế hoạch thế nào? Tiến độ ra sao?","Trình bày phạm vi, tiến độ, nguồn lực, rủi ro và mốc quan trọng.",`scope|n|phạm vi|The scope of the project is clear.
+timeline|n|tiến độ, mốc thời gian|What's the timeline?
+milestone|n|mốc quan trọng|The first milestone is in May.
+resources|n|nguồn lực|We don't have enough resources.
+risk|n|rủi ro|What are the main risks?
+priority|n|ưu tiên|Safety is our top priority.
+stakeholder|n|các bên liên quan|We need to update the stakeholders.
+delay|n|sự chậm trễ|The rain caused a two-week delay.
+allocate|v|phân bổ|We allocated more workers to the site.
+progress report|n|báo cáo tiến độ|I send a progress report every week.
+on budget|phrase|trong ngân sách|The project is on budget.
+deliverable|n|hạng mục bàn giao|What are the key deliverables?`],
+['hr','work','Nhân sự & hợp đồng','Mr. Brooks',"Mr. Brooks, an HR manager explaining a job offer and employment contract to the learner, who asks questions","Congratulations! We'd like to offer you the position. Do you have any questions about the contract?","Chúc mừng! Chúng tôi muốn mời bạn nhận vị trí này. Bạn có câu hỏi gì về hợp đồng không?","Hỏi về lương, phúc lợi, thử việc, giờ làm và nghỉ phép.",`job offer|n|thư mời nhận việc|I received a job offer yesterday.
+contract|n|hợp đồng|Please read the contract carefully.
+probation|n|thử việc|The probation period is two months.
+benefits|n|phúc lợi|What benefits does the company offer?
+annual leave|n|nghỉ phép năm|I get twelve days of annual leave.
+working hours|n|giờ làm việc|What are the working hours?
+bonus|n|tiền thưởng|We get a bonus at the end of the year.
+health insurance|n|bảo hiểm y tế|Health insurance is included.
+resign|v|nghỉ việc|He resigned last month.
+notice period|n|thời gian báo trước|The notice period is thirty days.
+pay rise|n|tăng lương|I asked for a pay rise.
+employee|n|nhân viên|We have two hundred employees.`],
+['purchasing','work','Mua hàng & vật tư','Tony',"Tony, a building materials supplier's account manager. The learner works in purchasing and discusses materials, prices, stock and delivery for a project","Hi, good to hear from you again! What materials do you need for your project this time?","Chào bạn, vui được nghe tin bạn! Lần này dự án bên bạn cần vật tư gì?","Hỏi giá, số lượng, tồn kho, thời gian giao và chất lượng vật tư.",`purchase order|n|đơn đặt hàng (PO)|I'll send you the purchase order today.
+quotation|n|báo giá|Please send me a quotation.
+unit price|n|đơn giá|What's the unit price?
+quantity|n|số lượng|What quantity do you need?
+in stock|phrase|còn hàng|Is it in stock?
+lead time|n|thời gian chờ giao hàng|The lead time is two weeks.
+specification|n|thông số kỹ thuật|Does it meet our specifications?
+sample|n|mẫu|Can you send us a sample first?
+invoice|n|hoá đơn|Please include the invoice with the delivery.
+supplier|n|nhà cung cấp|We're looking for a new supplier.
+cement|n|xi măng|We need two hundred tons of cement.
+VAT|n|thuế GTGT|Does the price include VAT?`],
+['logistics','work','Kho bãi & vận chuyển','Sam Lee',"Sam Lee, a warehouse and logistics coordinator discussing a shipment with the learner","Hi, I'm calling about your shipment. There's a small problem with the delivery schedule. Do you have a minute?","Chào bạn, tôi gọi về lô hàng của bạn. Lịch giao có chút vấn đề. Bạn có rảnh một phút không?","Nói về lô hàng, kho, lịch giao và giấy tờ.",`shipment|n|lô hàng|The shipment arrives on Monday.
+warehouse|n|kho|The goods are in the warehouse.
+inventory|n|hàng tồn kho|We check the inventory every month.
+truck|n|xe tải|We need two trucks.
+load|v|bốc hàng lên|They're loading the truck now.
+unload|v|dỡ hàng|Where should we unload?
+container|n|công-te-nơ|The container is at the port.
+customs|n|hải quan|The goods are stuck at customs.
+delivery note|n|phiếu giao hàng|Please sign the delivery note.
+on time|phrase|đúng giờ|The truck arrived on time.
+storage|n|lưu kho|Storage costs are going up.
+tracking number|n|mã vận đơn|Here's the tracking number.`],
+['accounting','work','Kế toán & hoá đơn','Ms. Chen',"Ms. Chen, an accountant reviewing invoices and payments with the learner at month end","Hi, I'm reviewing this month's accounts. Can we go through a few invoices together?","Chào bạn, tôi đang rà soát sổ sách tháng này. Mình cùng xem vài hoá đơn được không?","Giải thích hoá đơn, thanh toán, công nợ và chi phí.",`invoice|n|hoá đơn|This invoice is missing a date.
+payment|n|khoản thanh toán|The payment is late.
+overdue|adj|quá hạn|We have three overdue invoices.
+accounts receivable|n|khoản phải thu|Accounts receivable are too high.
+accounts payable|n|khoản phải trả|We need to reduce accounts payable.
+expense|n|chi phí|Travel expenses went up.
+receipt|n|biên lai|Please keep all your receipts.
+reconcile|v|đối chiếu|We reconcile the bank accounts monthly.
+tax return|n|tờ khai thuế|We need to file our tax return.
+month-end closing|n|khoá sổ cuối tháng|Month-end closing is very busy.
+advance payment|n|tạm ứng|Can I get an advance payment?
+approve|v|phê duyệt|The director needs to approve this.`],
+['sales','work','Bán hàng & marketing','Rachel',"Rachel, a potential customer at a trade fair who is interested in the learner's company's products","Hi! Your booth caught my eye. So, what does your company do?","Chào bạn! Gian hàng của bạn thu hút tôi đấy. Công ty bạn làm gì vậy?","Giới thiệu công ty, sản phẩm, lợi ích và mời khách hợp tác.",`product|n|sản phẩm|Our main product is steel pipes.
+customer|n|khách hàng|Most of our customers are in Hanoi.
+market|n|thị trường|We want to enter the Japanese market.
+brand|n|thương hiệu|Our brand is well known.
+quality|n|chất lượng|We focus on quality.
+competitor|n|đối thủ cạnh tranh|Our prices are lower than our competitors.
+target customer|n|khách hàng mục tiêu|Who is your target customer?
+promote|v|quảng bá|We promote our products online.
+launch|v/n|ra mắt|We launched a new product last month.
+benefit|n|lợi ích|The main benefit is durability.
+catalogue|n|ca-ta-lô|Here's our catalogue.
+business card|n|danh thiếp|Here's my business card.`],
+['it','work','Sự cố máy tính & IT','Raj',"Raj, a patient IT support guy at the learner's company helping with a computer problem","Hi, IT support here. You said your computer is acting up. What's going on?","Chào bạn, bộ phận IT đây. Bạn nói máy tính có vấn đề. Có chuyện gì vậy?","Mô tả sự cố máy tính, phần mềm và làm theo hướng dẫn.",`freeze|v|bị đơ|My computer keeps freezing.
+restart|v|khởi động lại|Have you tried restarting it?
+install|v|cài đặt|I need to install this software.
+error message|n|thông báo lỗi|I get an error message.
+printer|n|máy in|The printer isn't working.
+shared drive|n|ổ dùng chung|The file is on the shared drive.
+back up|phr v|sao lưu|Always back up your files.
+virus|n|vi-rút|I think my laptop has a virus.
+reset|v|đặt lại|Can you reset my password?
+access|n/v|quyền truy cập|I don't have access to this folder.
+log out|phr v|đăng xuất|Please log out and log in again.
+screen|n|màn hình|My screen went black.`],
+['trip','work','Đi công tác','Paul',"Paul, a partner from Singapore meeting the learner during a business trip, chatting about the trip and schedule","Welcome to Singapore! How was your flight? Is this your first business trip here?","Chào mừng đến Singapore! Chuyến bay thế nào? Đây là lần đầu bạn đi công tác ở đây à?","Nói về chuyến công tác, lịch làm việc, khách sạn và chi phí.",`business trip|n|chuyến công tác|I'm on a business trip.
+jet lag|n|mệt do lệch múi giờ|I've got terrible jet lag.
+schedule|n|lịch làm việc|What's the schedule for tomorrow?
+site visit|n|chuyến thăm hiện trường|We have a site visit at ten.
+expense claim|n|đề nghị thanh toán chi phí|I need to submit an expense claim.
+allowance|n|phụ cấp, công tác phí|The daily allowance is fifty dollars.
+accommodation|n|chỗ ở|Accommodation is provided.
+headquarters|n|trụ sở chính|Our headquarters is in Hanoi.
+partner|n|đối tác|We're meeting our partners today.
+show around|phr v|dẫn đi tham quan|Let me show you around the office.
+flight back|n|chuyến bay về|My flight back is on Friday.
+time difference|n|chênh lệch múi giờ|The time difference is one hour.`],
+['review','work','Đánh giá công việc','Ms. Adams',"Ms. Adams, the learner's manager doing a friendly annual performance review","Thanks for sitting down with me. Let's talk about your year. How do you think it went?","Cảm ơn bạn đã ngồi nói chuyện với tôi. Mình nói về năm vừa qua nhé. Bạn thấy năm nay thế nào?","Tự đánh giá công việc, thành tích, điểm cần cải thiện và mục tiêu.",`performance|n|hiệu quả công việc|Your performance was excellent.
+goal|n|mục tiêu|Did you reach your goals?
+achieve|v|đạt được|I achieved most of my targets.
+target|n|chỉ tiêu|Our sales target was too high.
+improve|v|cải thiện|I need to improve my English.
+feedback|n|nhận xét|I'd like some feedback on my work.
+responsibility|n|trách nhiệm|I'd like more responsibility.
+training|n|đào tạo|I'd like more training in management.
+contribute|v|đóng góp|I contributed to three big projects.
+strength|n|điểm mạnh|Your strength is problem solving.
+area for improvement|n|điểm cần cải thiện|Time management is an area for improvement.
+next year|phrase|năm tới|What are your plans for next year?`],
+['quality','work','Chất lượng & an toàn lao động','Greg',"Greg, a strict but fair safety and quality inspector walking around the learner's site or factory","Okay, let's start the inspection. First question: how do you make sure everyone works safely here?","Được rồi, bắt đầu kiểm tra nhé. Câu đầu tiên: làm sao bạn đảm bảo mọi người làm việc an toàn ở đây?","Giải thích quy trình an toàn, kiểm tra chất lượng và cách xử lý lỗi.",`hard hat|n|mũ bảo hộ|Everyone must wear a hard hat.
+protective equipment|n|đồ bảo hộ|Wear your protective equipment.
+accident|n|tai nạn|We had no accidents this year.
+injury|n|chấn thương|Report any injury immediately.
+hazard|n|mối nguy hiểm|Watch out for hazards.
+procedure|n|quy trình|Follow the safety procedure.
+defect|n|lỗi, khuyết tật|We found a defect in the wall.
+inspect|v|kiểm tra|We inspect the materials every day.
+standard|n|tiêu chuẩn|It meets international standards.
+checklist|n|danh sách kiểm tra|Please use this checklist.
+fire extinguisher|n|bình chữa cháy|Where's the fire extinguisher?
+rework|n/v|làm lại|This part needs rework.`],
+['stocks','work','Chứng khoán & đầu tư','Victor',"Victor, an experienced investor friend who loves talking about the stock market and asks about the learner's experience and strategy. Never give specific buy or sell advice","So I hear you're into investing too! How long have you been in the stock market?","Nghe nói bạn cũng mê đầu tư! Bạn chơi chứng khoán bao lâu rồi?","Nói về kinh nghiệm đầu tư, cách phân tích và quản lý rủi ro.",`stock|n|cổ phiếu|I own some bank stocks.
+share price|n|giá cổ phiếu|The share price went up ten percent.
+portfolio|n|danh mục đầu tư|My portfolio is mostly real estate stocks.
+long-term|adj|dài hạn|I'm a long-term investor.
+risk|n|rủi ro|Every investment has risk.
+diversify|v|đa dạng hoá|It's smart to diversify.
+earnings|n|lợi nhuận công ty|The company reported strong earnings.
+bull market|n|thị trường tăng giá|We're in a bull market.
+bear market|n|thị trường giảm giá|I lost money in the bear market.
+valuation|n|định giá|The valuation looks cheap.
+financial statements|n|báo cáo tài chính|I always read the financial statements.
+cut losses|phrase|cắt lỗ|You need to know when to cut losses.`],
+['startup','work','Kinh doanh & khởi nghiệp','Olivia Park',"Olivia Park, a mentor for small business owners asking about the learner's business idea","I'd love to hear about your business idea. What problem are you trying to solve?","Tôi rất muốn nghe ý tưởng kinh doanh của bạn. Bạn đang muốn giải quyết vấn đề gì?","Trình bày ý tưởng kinh doanh, khách hàng, vốn và kế hoạch.",`business idea|n|ý tưởng kinh doanh|I have a business idea.
+start a business|phrase|khởi nghiệp|I want to start my own business.
+capital|n|vốn|How much capital do you need?
+investor|n|nhà đầu tư|We're looking for investors.
+customer base|n|tệp khách hàng|We're growing our customer base.
+profitable|adj|có lãi|Is the business profitable?
+break even|phrase|hoà vốn|We'll break even next year.
+expand|v|mở rộng|We plan to expand to Da Nang.
+co-founder|n|người đồng sáng lập|My co-founder handles marketing.
+business plan|n|kế hoạch kinh doanh|Do you have a business plan?
+competition|n|sự cạnh tranh|The competition is very strong.
+take a risk|phrase|chấp nhận rủi ro|You have to take risks.`],
+['online','work','Họp online','Ken',"Ken, a colleague in Japan in an online video meeting with the learner, with typical connection hiccups","Hi, can you hear me okay? I think my connection is a bit slow today.","Chào bạn, bạn nghe tôi rõ không? Hôm nay mạng tôi hơi chậm.","Xử lý sự cố kết nối, chia sẻ màn hình và trao đổi công việc.",`can you hear me|phrase|bạn nghe tôi rõ không|Can you hear me now?
+on mute|phrase|đang tắt mic|Sorry, you're on mute.
+share my screen|phrase|chia sẻ màn hình|Let me share my screen.
+frozen|adj|bị đứng hình|Your video is frozen.
+breaking up|phrase|tiếng bị ngắt quãng|You're breaking up.
+turn on|phr v|bật|Could you turn on your camera?
+meeting link|n|đường link cuộc họp|I'll send you the meeting link.
+time zone|n|múi giờ|We're in different time zones.
+recording|n|bản ghi|Is this meeting being recorded?
+chat box|n|khung chat|I'll put the file in the chat box.
+lag|n|độ trễ|There's a bit of a lag.
+drop off|phr v|rời cuộc gọi|I have to drop off for another call.`],
+['dinner','work','Tiếp khách & ăn tối công việc','Mr. Tanaka',"Mr. Tanaka, a Japanese business partner having dinner with the learner in Vietnam; polite small talk mixed with light business","Thank you for inviting me to dinner. This place looks wonderful. What do you recommend I try?","Cảm ơn bạn đã mời tôi ăn tối. Nhà hàng này trông tuyệt quá. Bạn gợi ý tôi nên thử món gì?","Giới thiệu món ăn, nói chuyện xã giao lịch sự và nâng ly.",`specialty|n|đặc sản|This is a local specialty.
+try|v|thử|You should try the grilled fish.
+cheers|phrase|nâng ly, dô|Cheers to our partnership!
+make a toast|phrase|nâng ly chúc mừng|I'd like to make a toast.
+enjoy|v|thưởng thức|I hope you enjoy the food.
+help yourself|phrase|cứ tự nhiên|Please help yourself.
+it's on me|phrase|để tôi trả|Don't worry, it's on me.
+host|v/n|tiếp đón; chủ nhà|Thank you for hosting us.
+first time|phrase|lần đầu|Is it your first time in Vietnam?
+partnership|n|quan hệ hợp tác|We value our partnership.
+working with you|phrase|hợp tác với bạn|We look forward to working with you.
+small talk|n|nói chuyện xã giao|Small talk is important in business.`],
+['managing','work','Quản lý nhân viên','Tim',"Tim, a junior team member who comes to the learner (his manager) with problems, questions and requests","Hi, do you have a minute? I'm struggling a bit with my workload and wanted to talk to you.","Anh/chị có rảnh một phút không? Em đang hơi quá tải và muốn nói chuyện.","Lắng nghe nhân viên, giao việc, góp ý và động viên.",`delegate|v|giao bớt việc|You should delegate more tasks.
+assign|v|phân công|I'll assign this task to Linh.
+support|v|hỗ trợ|I'll support you with this.
+meet the deadline|phrase|kịp hạn chót|Can you meet the deadline?
+motivate|v|tạo động lực|How do you motivate your team?
+expectation|n|kỳ vọng|Let me explain my expectations.
+well done|phrase|làm tốt lắm|Well done on the report!
+struggle with|phrase|gặp khó khăn với|I'm struggling with this task.
+one-on-one|n|buổi họp riêng 1-1|Let's have a one-on-one tomorrow.
+workload|n|khối lượng công việc|Your workload is too heavy.
+prioritise|v|ưu tiên|Let's prioritise the urgent tasks.
+check in|phr v|hỏi han, cập nhật|I'll check in with you on Friday.`]
+];
+const TOPICS = TOPIC_DEFS.map(([id,cat,name,partner,role,open,vi,mission,raw])=>({id,cat,name,partner,role,open,vi,mission,
+  words: raw.trim().split('\n').map(l=>{ const [word,type,mean,ex]=l.split('|'); return {id:'t:'+id+':'+word, word, type, vi:mean, ex, topic:id}; })}));
+const TOPIC = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const BASE_WORDS = TOPICS.flatMap(t=>t.words);
+const topicName = id => TOPIC[id] ? TOPIC[id].name : 'Từ của tôi';
+
+/* ---------- state & storage ---------- */
+const LS_KEY = 'noi-moi-ngay-v1';
+function blank(){ return {v:2, cards:{}, custom:[], topics:{}, xp:0, streak:0, lastDay:'', level:'B1', updatedAt:0}; }
+function normalize(o){ const b=blank(); o=o&&typeof o==='object'?o:{};
+  return {...b, ...o, cards:o.cards&&typeof o.cards==='object'?o.cards:{}, custom:Array.isArray(o.custom)?o.custom:[], topics:o.topics&&typeof o.topics==='object'?o.topics:{}}; }
+let S = (()=>{ try{ return normalize(JSON.parse(localStorage.getItem(LS_KEY)||'null')); }catch(e){ return blank(); } })();
+let db=null, uid=null, dbReady=false, dbTimer=null, dbWriting=false, dbAgain=false;
+function persistLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ S.updatedAt = Date.now(); persistLocal(); renderStats(); if (dbReady){ clearTimeout(dbTimer); dbTimer=setTimeout(writeDb, 1500); } }
+async function writeDb(){
+  if (!dbReady) return;
+  if (dbWriting){ dbAgain=true; return; }
+  dbWriting=true;
+  try{ await db.doc('data/users/'+uid+'/progress').set(JSON.parse(JSON.stringify(S))); }catch(e){ if (e && e.code==='invalid_argument') dbReady=false; }
+  dbWriting=false;
+  if (dbAgain){ dbAgain=false; writeDb(); }
+}
+(async ()=>{
+  const [d,u] = await Promise.all([use('db'), use('user')]);
+  if (!d || !u) return;
+  let id=null; try{ id = await u.id(); }catch(e){}
+  if (!id) return;
+  db=d; uid=id;
+  try{
+    const snap = await db.doc('data/users/'+uid+'/progress').get();
+    if (snap.exists){
+      const r = normalize(JSON.parse(JSON.stringify(snap.data())));
+      if ((r.updatedAt||0) > (S.updatedAt||0)){ S=r; persistLocal(); refreshAll(); }
+    }
+    dbReady = true;
+  }catch(e){}
+})();
+function addXP(n){
+  S.xp += n;
+  const t=today();
+  if (S.lastDay !== t){
+    const y=new Date(Date.now()-DAY).toLocaleDateString('en-CA');
+    S.streak = S.lastDay===y ? S.streak+1 : 1;
+    S.lastDay = t;
+  }
+}
+function allWords(){ return BASE_WORDS.concat(S.custom); }
+function topicWords(id){ return allWords().filter(w=>w.topic===id); }
+function status(w){ const c=S.cards[w.id]; if(!c) return 'new'; return c.b>=3 ? 'known' : 'learning'; }
+function topicUsed(id){ return new Set((S.topics[id] && S.topics[id].used) || []); }
+function renderStats(){
+  const y=new Date(Date.now()-DAY).toLocaleDateString('en-CA');
+  $('#st-streak').textContent = (S.lastDay===today()||S.lastDay===y) ? S.streak : 0;
+  $('#st-xp').textContent = S.xp;
+  $('#st-known').textContent = allWords().filter(w=>status(w)==='known').length;
+}
+
+/* ---------- voice out ---------- */
+let tts = null;
+use('tts').then(t=>{ tts=t; });
+let enVoice=null;
+function pickVoice(){
+  try{
+    const vs=window.speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+    const pref=['Samantha','Karen','Daniel','Moira','Google US English','Microsoft Aria','Microsoft Jenny'];
+    enVoice = pref.map(n=>vs.find(v=>v.name.includes(n))).find(Boolean) || vs.find(v=>/^en[-_]US/i.test(v.lang)) || vs[0] || null;
+  }catch(e){}
+}
+try{ if (window.speechSynthesis){ pickVoice(); window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } }catch(e){}
+/* iPhone only lets a page speak after a tap has spoken once: unlock on the first touch */
+let ttsUnlocked=false;
+function unlockSpeech(){
+  if (ttsUnlocked || !window.speechSynthesis) return; ttsUnlocked=true;
+  try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; window.speechSynthesis.speak(u); }catch(e){}
+}
+document.addEventListener('touchend', unlockSpeech, {once:true, passive:true});
+document.addEventListener('click', unlockSpeech, {once:true});
+function browserSpeak(text, slow){
+  try{
+    const ss=window.speechSynthesis; if(!ss){ toast('Thiết bị này không đọc được âm thanh.'); return; }
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=slow?0.7:0.95;
+    if (!enVoice) pickVoice();
+    if (enVoice) u.voice=enVoice;
+    ss.speak(u);
+  }catch(e){ toast('Thiết bị này không đọc được âm thanh.'); }
+}
+async function speak(text, slow){
+  if (!tts){ browserSpeak(text, slow); return; }
+  try{ await tts.speak(text, {language:'en', rate: slow?0.75:1}); }
+  catch(e){
+    const code=e&&e.code;
+    if (code==='busy') toast('Đang thu âm, hãy dừng micro trước khi nghe.');
+    else if (code==='rate_limited') toast('Đọc nhiều quá, đợi vài giây nhé.');
+    else if (['not_granted','unavailable','capability_disabled','capability_removed','not_declared'].includes(code)){ tts=null; browserSpeak(text, slow); }
+  }
+}
+function speakBtn(text, label){ return el('button',{class:'icon-btn',title:label||'Nghe','aria-label':label||'Nghe',onclick:e=>{ e.stopPropagation(); speak(text); }}, icon('speaker')); }
+
+/* ---------- voice in (dictation) ---------- */
+let dict; // undefined loading, null unavailable
+let micTarget = null, micState = 'idle';
+const micButtons = [];
+function updateMicButtons(){
+  for (const {btn,label,round} of micButtons){
+    const on = micState!=='idle' && micTarget && micTarget.btn===btn;
+    if (round) btn.replaceChildren(icon(on?'stop':'mic'));
+    else btn.replaceChildren(icon(on?'stop':'mic'), on ? (micState==='starting'?'Đang mở micro…':'Dừng') : label);
+    btn.classList.toggle('on', !!on && micState==='listening');
+  }
+  const st=$('#mic-status');
+  st.textContent = micState==='listening' && micTarget && micTarget.btn===$('#mic-chat') ? 'Đang nghe… nói xong bấm nút đỏ' : micState==='starting' ? 'Đang mở micro…' : '';
+}
+use('dictation').then(d=>{
+  dict = d;
+  if (!d){ updateMicButtons(); return; }
+  d.onPartial(({text})=>{ micTarget && micTarget.partial && micTarget.partial(text); });
+  d.onFinal(({text})=>{ micTarget && micTarget.final && micTarget.final(text); });
+  d.onState(({state,reason})=>{
+    micState = state;
+    if (state==='idle'){
+      const t = micTarget; micTarget=null; updateMicButtons();
+      if (reason && !['stopped','viewer_stopped','hidden'].includes(reason)) toast(micMsg(reason));
+      t && t.end && t.end(reason);
+    } else updateMicButtons();
+  });
+  updateMicButtons();
+});
+function micMsg(code){
+  return ({not_granted:'Bạn chưa cho phép dùng micro. Có thể bật lại trong mục Quyền (Permissions) của trang.',
+    dismissed:'Bạn chưa trả lời yêu cầu dùng micro. Nhấn micro lần nữa để thử lại.',
+    unavailable:'Chưa nhận giọng nói tiếng Anh được ở đây. Hãy dùng micro trên bàn phím hoặc gõ chữ.',
+    rate_limited:'Micro đang bận, thử lại sau vài giây.',
+    no_gesture:'Nhấn trực tiếp vào nút micro để bắt đầu.'})[code] || 'Micro gặp lỗi, thử lại nhé.';
+}
+/* Fallback 1: the browser's own speech recognition (Safari on iPhone, Chrome on Android).
+   Fallback 2: the phone keyboard's dictation key, typing into a text field. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null, recBlocked=false, pendingSend=false;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+function keyboardMode(target){
+  const field = target && target.field ? $(target.field) : null;
+  const n=$('#mic-note'); n.hidden=false;
+  n.textContent = isIOS
+    ? 'Trên iPhone: chạm vào ô nhập, bấm biểu tượng micro ở góc dưới bàn phím để nói (bàn phím English), nói xong bấm Gửi.'
+    : 'Chạm vào ô nhập rồi bấm micro trên bàn phím điện thoại để nói (bàn phím English), nói xong bấm Gửi.';
+  if (target && target.btn===micSpeak) $('#sp-kb').hidden=false;
+  if (field){ field.focus(); }
+  toast(isIOS ? 'Bấm micro trên bàn phím iPhone để nói' : 'Bấm micro trên bàn phím để nói');
+}
+function nativeToggle(target){
+  if (rec){ try{ rec.stop(); }catch(e){} return; }
+  if (!SR || recBlocked){ keyboardMode(target); return; }
+  let r; try{ r=new SR(); }catch(e){ recBlocked=true; keyboardMode(target); return; }
+  rec=r; r.lang='en-US'; r.interimResults=true; r.continuous=!isIOS; r.maxAlternatives=1;
+  micTarget=target; micState='starting'; target.begin && target.begin(); updateMicButtons();
+  let said='', interim='', endReason='stopped';
+  r.onstart=()=>{ micState='listening'; updateMicButtons(); };
+  r.onresult=e=>{
+    interim='';
+    for (let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i], t=res[0].transcript.trim();
+      if (!t) continue;
+      if (res.isFinal){ target.final && target.final((said?' ':'')+t); said+=' '+t; }
+      else interim+=(interim?' ':'')+t;
+    }
+    target.partial && target.partial(interim);
+  };
+  r.onerror=e=>{ if (['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ recBlocked=true; endReason='blocked'; } else if (e.error==='aborted') endReason='hidden'; else if (e.error!=='no-speech') endReason='upstream_error'; };
+  r.onend=()=>{
+    if (interim && target.final){ target.final((said?' ':'')+interim); said+=' '+interim; interim=''; }
+    rec=null; micState='idle'; const t=micTarget; micTarget=null; updateMicButtons();
+    if (endReason==='blocked'){ keyboardMode(t); return; }
+    if (endReason==='upstream_error') toast('Micro gặp lỗi, thử lại nhé.');
+    t && t.end && t.end(endReason==='stopped' ? 'stopped' : endReason);
+    if (pendingSend){ pendingSend=false; send(); }
+  };
+  try{ r.start(); }catch(e){ rec=null; recBlocked=true; micState='idle'; micTarget=null; updateMicButtons(); keyboardMode(target); }
+}
+function stopAllMic(){ if (dict && dict.active()) dict.stop().catch(()=>{}); if (rec) try{ rec.abort(); }catch(e){} }
+function toggleMic(target){
+  if (dict===undefined && !SR){ toast('Micro đang khởi động, thử lại sau giây lát.'); return; }
+  if (!dict){
+    try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+    nativeToggle(target); return;
+  }
+  if (dict.active()){ dict.stop().catch(()=>{}); return; }
+  try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+  if (tts) try{ tts.stop(); }catch(e){}
+  micTarget = target;
+  target.begin && target.begin();
+  dict.start({language:'en'}).catch(e=>{
+    if (e && e.code==='stopped') return;
+    micTarget=null; micState='idle'; updateMicButtons();
+    if (e && e.code) toast(micMsg(e.code));
+  });
+  updateMicButtons();
+}
+
+/* ---------- tabs ---------- */
+let curTab='talk';
+function showTab(name){
+  curTab=name;
+  for (const b of document.querySelectorAll('nav.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab===name));
+  $('#p-topics').hidden = !(name==='talk' && !lesson.t);
+  $('#p-lesson').hidden = !(name==='talk' && lesson.t);
+  $('#p-speak').hidden = name!=='speak';
+  $('#p-vocab').hidden = name!=='vocab';
+  $('#p-install').hidden = name!=='install';
+  if (name==='vocab') renderVocab();
+  if (name==='talk' && !lesson.t) renderTopics();
+  stopAllMic();
+  window.scrollTo(0,0);
+}
+for (const b of document.querySelectorAll('nav.tabs button')) b.addEventListener('click', ()=>showTab(b.dataset.tab));
+
+/* ---------- AI ---------- */
+let sample; // undefined loading, null off
+function aiOff(){ $('#ai-off').hidden=false; $('#hint-btn').disabled=true; $('#finish').disabled=true; }
+function aiOn(){ $('#ai-off').hidden=true; $('#hint-btn').disabled=false; $('#finish').disabled=false; }
+function refreshAi(){ sample = aiCfg().key ? claudeSample : null; sample ? aiOn() : aiOff(); }
+function aiErr(e){
+  const c = e && e.code;
+  if (c==='no_key') return 'Chưa có API key. Vào tab Cài đặt để nhập.';
+  if (c==='bad_key') return 'API key không đúng hoặc đã bị xoá. Kiểm tra lại trong tab Cài đặt.';
+  if (c==='no_credit') return 'Tài khoản Anthropic hết tiền. Nạp thêm tại console.anthropic.com (mục Billing).';
+  if (c==='offline') return 'Không có mạng. Phần Từ vựng và Phát âm vẫn dùng được khi offline.';
+  if (c==='bad_model') return 'Mô hình này không dùng được với key của bạn. Chọn mô hình khác trong Cài đặt.';
+  if (c==='rate_limited') return 'Bạn gửi hơi nhanh hoặc đã hết lượt dùng Claude. Đợi một lát rồi thử lại.';
+  if (c==='session_expired') return 'Phiên đăng nhập đã hết hạn, hãy đăng nhập lại claude.ai.';
+  if (c==='refused') return 'Claude không trả lời câu này. Thử nói theo cách khác nhé.';
+  if (c==='invalid_json') return 'Câu trả lời bị lỗi định dạng. Thử lại nhé.';
+  return 'Kết nối bị gián đoạn. Thử lại nhé.';
+}
+function aiReady(){ if (!sample){ toast('Để dùng AI, hãy nhập API key trong tab Cài đặt.'); return false; } return true; }
+
+/* ---------- TOPICS ---------- */
+let curCat='all';
+const catsEl=$('#cats');
+for (const [k,v] of Object.entries(CATS)) catsEl.append(el('button',{'data-k':k,'aria-pressed':String(k===curCat),onclick:()=>{ curCat=k; for(const b of catsEl.children) b.setAttribute('aria-pressed',String(b.dataset.k===k)); renderTopics(); }}, v));
+$('#t-search').addEventListener('input', renderTopics);
+$('#topics-lede').textContent = `${TOPICS.length} chủ đề, ${BASE_WORDS.length} từ vựng. Mỗi chủ đề có một người bạn nói chuyện riêng, một nhiệm vụ và 12 từ cần dùng. Bạn dùng từ nào trong câu nói thì từ đó được đánh dấu xanh.`;
+function renderTopics(){
+  const g=$('#topic-grid'); g.replaceChildren();
+  const q=$('#t-search').value.trim().toLowerCase();
+  const list=TOPICS.filter(t=>(curCat==='all'||t.cat===curCat) && (!q || t.name.toLowerCase().includes(q) || t.partner.toLowerCase().includes(q) || topicWords(t.id).some(w=>w.word.toLowerCase().includes(q)||w.vi.toLowerCase().includes(q))));
+  if (!list.length) g.append(el('div',{class:'empty'},'Không tìm thấy chủ đề phù hợp. Bạn có thể tạo từ vựng cho chủ đề mới trong tab Từ vựng.'));
+  for (const t of list){
+    const words=topicWords(t.id); const used=topicUsed(t.id);
+    const n=words.filter(w=>used.has(w.word.toLowerCase())).length;
+    const sessions=(S.topics[t.id]&&S.topics[t.id].sessions)||0;
+    g.append(el('button',{class:'tcard',onclick:()=>openLesson(t.id)},
+      el('span',{class:'n'}, t.name),
+      el('span',{class:'p'}, 'Nói chuyện với '+t.partner),
+      el('span',{class:'bar'}, el('i',{style:`width:${Math.round(n/Math.max(1,words.length)*100)}%`})),
+      el('span',{class:'meta'}, el('span',{}, `${n}/${words.length} từ đã dùng`), el('span',{}, sessions?`${sessions} buổi`:'Mới'))));
+  }
+}
+
+/* ---------- LESSON / CHAT ---------- */
+const lesson = {t:null, turns:[], used:new Set(), busy:false, log:[]};
+const levelSel=$('#level-sel'); levelSel.value=S.level||'B1';
+levelSel.addEventListener('change', ()=>{ S.level=levelSel.value; save(); });
+const autoRead = () => $('#auto-sel').value==='1';
+const autoSend = () => $('#autosend-sel').value==='1';
+$('#back-topics').addEventListener('click', ()=>{ stopAllMic(); lesson.t=null; showTab('talk'); });
+$('#restart').addEventListener('click', ()=>{ if (lesson.t) startLesson(lesson.t); });
+function openLesson(id){
+  if (!lesson.t || lesson.t.id!==id) startLesson(TOPIC[id]);
+  else { lesson.t=TOPIC[id]; }
+  showTab('talk');
+}
+function startLesson(t){
+  stopAllMic();
+  lesson.t=t; lesson.used=new Set(); lesson.log=[]; lesson.turns=[{role:'assistant', content: JSON.stringify({reply:t.open})}];
+  lesson.log.push(t.partner+': '+t.open);
+  $('#l-name').textContent=t.name;
+  $('#l-partner').textContent='Bạn đang nói chuyện với '+t.partner+'. Trả lời tự nhiên như nói chuyện thật nhé.';
+  $('#l-mission').textContent=t.mission;
+  $('#targets').open=true;
+  renderTargets();
+  $('#chat').replaceChildren(aiBubble(t.open, t.vi, [], null));
+  $('#hints').replaceChildren();
+  $('#box').value='';
+}
+function renderTargets(){
+  const box=$('#tchips'); box.replaceChildren();
+  const ws=topicWords(lesson.t.id);
+  for (const w of ws){
+    const used=lesson.used.has(w.word.toLowerCase());
+    box.append(el('button',{class:'tchip'+(used?' used':''),title:w.ex||'',onclick:()=>speak(w.word)}, el('span',{}, w.word), el('small',{}, w.vi)));
+  }
+  const n=ws.filter(w=>lesson.used.has(w.word.toLowerCase())).length;
+  $('#t-count').textContent=`${n}/${ws.length} đã dùng`;
+}
+function stem(w){ return w.toLowerCase().replace(/[^a-z' -]/g,'').trim(); }
+function detectUsed(text){
+  const low=' '+text.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' -]+/g,' ')+' ';
+  const hits=[];
+  for (const w of topicWords(lesson.t.id)){
+    const k=w.word.toLowerCase();
+    if (lesson.used.has(k)) continue;
+    const parts=stem(k).replace(/\b(someone|something)\b/g,'').split(/\s+/).filter(Boolean);
+    if (!parts.length) continue;
+    const pat=parts.map((p,i)=> i===0 ? p.replace(/e$/,'')+'[a-z]{0,4}' : p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+(?:[a-z]+\\s+)?');
+    if (new RegExp('\\s'+pat+'\\s').test(low)) hits.push(k);
+  }
+  return hits;
+}
+function markUsed(words){
+  let added=0;
+  const valid=new Set(topicWords(lesson.t.id).map(w=>w.word.toLowerCase()));
+  for (const raw of words){ const k=String(raw||'').toLowerCase().trim(); if (valid.has(k) && !lesson.used.has(k)){ lesson.used.add(k); added++; } }
+  if (!added) return 0;
+  const tp=S.topics[lesson.t.id]||{used:[],sessions:0};
+  tp.used=Array.from(new Set([...(tp.used||[]), ...lesson.used]));
+  S.topics[lesson.t.id]=tp;
+  renderTargets();
+  return added;
+}
+function highlight(text, words){
+  const frag = document.createDocumentFragment();
+  const list = (words||[]).map(w=>String(w||'').trim()).filter(w=>w.length>1);
+  if (!list.length){ frag.append(text); return frag; }
+  const esc = list.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length);
+  const re = new RegExp('\\b('+esc.join('|')+')\\b','gi');
+  let last=0, m;
+  while ((m=re.exec(text))){ frag.append(text.slice(last,m.index)); frag.append(el('mark',{},m[0])); last=m.index+m[0].length; }
+  frag.append(text.slice(last));
+  return frag;
+}
+function aiBubble(text, vi, extra, tip){
+  const t=lesson.t;
+  const marks = topicWords(t.id).map(w=>w.word).concat((extra||[]).map(w=>w.word));
+  const viEl = vi ? el('span',{class:'vi',hidden:true}, vi) : null;
+  const tools = el('div',{class:'tools'},
+    speakBtn(text,'Nghe câu này'),
+    vi ? el('button',{class:'icon-btn',title:'Xem nghĩa tiếng Việt','aria-label':'Xem nghĩa tiếng Việt',onclick:()=>{viEl.hidden=!viEl.hidden;}}, icon('globe')) : null,
+    ...(extra||[]).filter(w=>w&&w.word).map(w=>wordChip(String(w.word), String(w.meaning_vi||''), text))
+  );
+  return el('div',{class:'msg ai'}, el('span',{class:'who'}, t.partner), el('div',{class:'bubble'}, highlight(text, marks), viEl), tools,
+    tip ? el('div',{class:'coach'}, el('b',{},'Gợi ý: '), tip) : null);
+}
+function wordChip(word, vi, context){
+  const exists = () => allWords().some(x=>x.word.toLowerCase()===word.toLowerCase());
+  const chip = el('button',{class:'chip', title:vi?('Lưu: '+vi):'Lưu vào sổ từ'});
+  const paint = () => {
+    if (exists()){ chip.className='chip saved'; chip.replaceChildren(word+' · đã có trong sổ'); chip.disabled=true; }
+    else chip.replaceChildren(icon('plus'), word + (vi?' — '+vi:''));
+  };
+  chip.addEventListener('click', ()=>{
+    if (exists()) return;
+    S.custom.push({id:'c:'+word.toLowerCase(), word, type:'', vi, ex:context, topic: lesson.t ? lesson.t.id : 'mine'});
+    addXP(1); save(); paint(); toast('Đã lưu "'+word+'" vào Sổ từ vựng');
+  });
+  paint();
+  return chip;
+}
+function feedbackEl(fb){
+  if (!fb || typeof fb!=='object') return null;
+  const ok = !!fb.ok;
+  const box = el('div',{class:'fb '+(ok?'ok':'err'), hidden: ok});
+  if (!ok && fb.corrected) box.append(el('div',{}, el('span',{class:'k'},'Câu đúng: '), String(fb.corrected)));
+  if (fb.explain_vi) box.append(el('div',{}, String(fb.explain_vi)));
+  if (fb.natural) box.append(el('div',{class:'tools'}, el('span',{class:'k'},'Người bản xứ hay nói: '), String(fb.natural), speakBtn(String(fb.natural),'Nghe cách nói tự nhiên')));
+  const pill = el('button',{class:'fbpill '+(ok?'ok':'err'), onclick:()=>{ box.hidden=!box.hidden; }}, ok?'Đúng rồi · xem cách nói hay hơn':'Có lỗi · bấm để xem');
+  return el('div',{style:'display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:100%'}, pill, box);
+}
+function rules(){
+  const t=lesson.t, lv=S.level||'B1';
+  const ws=topicWords(t.id);
+  const unused=ws.filter(w=>!lesson.used.has(w.word.toLowerCase())).map(w=>w.word);
+  const style = lv==='A2' ? 'very simple words and short sentences' : lv==='B1' ? 'everyday spoken English' : 'natural, idiomatic spoken English';
+  return `You are ${t.role}. You are having a real spoken conversation with a Vietnamese adult who is practising English (CEFR ${lv}).
+
+How to talk:
+- Sound like a real person, not a teacher or a chatbot: warm, curious, a bit of humour. Use contractions and natural reactions ("Oh really?", "Ha, I know what you mean", "Wait, seriously?").
+- React to what they actually said before moving on. Share small details, opinions or stories about yourself so it feels two-sided.
+- 1-3 short sentences per turn, ${style}. Ask ONE follow-up question at a time. Never use lists, headings or formal language.
+- Stay in character the whole time. Never mention that this is a lesson.
+- Lesson goal (hidden): help them practise these words: ${ws.map(w=>w.word).join(', ')}. Still not used by the learner: ${unused.join(', ') || 'none'}. Use some of the unused words yourself and steer the talk so the learner naturally needs them.
+- The learner may speak through voice dictation: ignore missing punctuation and capitalisation. If they write Vietnamese, answer in English and give the English version in "natural".
+
+Every response must be ONLY this JSON object:
+{"reply":"your in-character spoken reply","reply_vi":"Vietnamese translation of reply","feedback":{"ok":true,"corrected":"the learner's latest message with errors fixed (same text if ok)","explain_vi":"short Vietnamese explanation of the errors, or short praise","natural":"how a native speaker would say it naturally"},"used_words":["target words the learner used correctly in their latest message"],"tip_vi":"one short Vietnamese tip suggesting a target word they could use in their next answer and how","words":[{"word":"another useful word or phrase from your reply that is not a target word","meaning_vi":"Vietnamese meaning"}]}
+"words" has 0-2 items.`;
+}
+async function send(){
+  if (lesson.busy || !lesson.t) return;
+  if (rec){ pendingSend=true; try{ rec.stop(); }catch(e){} return; }
+  if (dict && dict.active()){ await dict.stop().catch(()=>{}); }
+  const box=$('#box'); const text=box.value.trim();
+  if (!text){ box.focus(); return; }
+  if (!aiReady()) return;
+  lesson.busy=true; $('#send').disabled=true; box.value=''; $('#hints').replaceChildren();
+  const fbSlot = el('span',{class:'typing',style:'font-size:12px'},'Đang chấm câu…');
+  const me = el('div',{class:'msg me'}, el('div',{class:'bubble'}, text), fbSlot);
+  const pending = el('div',{class:'msg ai'}, el('span',{class:'who'}, lesson.t.partner), el('div',{class:'bubble typing'},'đang trả lời…'));
+  $('#chat').append(me, pending);
+  pending.scrollIntoView({behavior:'smooth', block:'end'});
+  lesson.turns.push({role:'user', content:text});
+  const input = [{role:'user', content:rules()}, ...lesson.turns.slice(-18)];
+  try{
+    const r = await sample.json(input, {modelTier:'quick', cache:false});
+    const reply = String(r && r.reply || '').trim();
+    if (!reply) throw {code:'empty'};
+    lesson.turns.push({role:'assistant', content: JSON.stringify({reply})});
+    lesson.log.push('Learner: '+text, lesson.t.partner+': '+reply);
+    const fb = feedbackEl(r.feedback);
+    fb ? fbSlot.replaceWith(fb) : fbSlot.remove();
+    const before = lesson.used.size;
+    markUsed(detectUsed(text).concat(Array.isArray(r.used_words)?r.used_words:[]));
+    const gained = lesson.used.size - before;
+    const extra = Array.isArray(r.words) ? r.words.slice(0,2) : [];
+    const ai = aiBubble(reply, r.reply_vi ? String(r.reply_vi) : '', extra, r.tip_vi ? String(r.tip_vi) : '');
+    pending.replaceWith(ai);
+    addXP((r.feedback && r.feedback.ok ? 7 : 5) + gained*3); save();
+    if (gained) toast(`Tuyệt! Bạn vừa dùng ${gained} từ mới của bài.`);
+    if (autoRead()) speak(reply);
+    ai.scrollIntoView({behavior:'smooth', block:'end'});
+    if (lesson.used.size === topicWords(lesson.t.id).length && gained) toast('Bạn đã dùng hết từ vựng của bài! Bấm Tổng kết để xem nhận xét.');
+  }catch(e){
+    lesson.turns.pop();
+    me.remove(); pending.remove();
+    box.value = text;
+    toast(aiErr(e));
+  }
+  lesson.busy=false; $('#send').disabled=false;
+}
+$('#send').addEventListener('click', send);
+$('#box').addEventListener('keydown', e=>{ if (e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
+$('#box').addEventListener('input', e=>{ const b=e.target; b.style.height='auto'; b.style.height=Math.min(140,b.scrollHeight)+'px'; });
+
+const micChat = $('#mic-chat');
+micButtons.push({btn:micChat, label:'Nói', round:true});
+let chatBase='';
+micChat.addEventListener('click', ()=> toggleMic({
+  btn: micChat, field:'#box',
+  begin(){ chatBase = $('#box').value; },
+  partial(t){ $('#box').value = chatBase + (t ? ((chatBase && !/\s$/.test(chatBase)) ? ' ' : '') + t.replace(/^\s+/,'') : ''); },
+  final(t){ chatBase = chatBase ? chatBase + t : t.replace(/^\s+/,''); $('#box').value = chatBase; },
+  end(reason){ $('#box').value = chatBase.trim(); if (autoSend() && ['stopped','viewer_stopped'].includes(reason) && chatBase.trim()) send(); }
+}));
+
+$('#hint-btn').addEventListener('click', async ()=>{
+  if (!lesson.t || !aiReady()) return;
+  const btn=$('#hint-btn'); btn.disabled=true;
+  const hints=$('#hints'); hints.replaceChildren(el('div',{class:'note'},'Đang nghĩ gợi ý…'));
+  const unused=topicWords(lesson.t.id).filter(w=>!lesson.used.has(w.word.toLowerCase())).map(w=>w.word);
+  try{
+    const arr = await sample.json(`A Vietnamese learner of English (CEFR ${S.level||'B1'}) is chatting with ${lesson.t.role}.
+Conversation so far:
+${lesson.log.slice(-10).join('\n')}
+
+Suggest 3 different short, natural replies the learner could say next. Each should use at least one of these words if it fits: ${unused.join(', ')}.
+Reply with ONLY a JSON array like [{"en":"...","vi":"Vietnamese meaning"}].`, {modelTier:'quick', cache:false});
+    hints.replaceChildren();
+    for (const h of (Array.isArray(arr)?arr:[]).slice(0,3)){
+      if (!h || !h.en) continue;
+      hints.append(el('button',{class:'hint', onclick:()=>{ $('#box').value=String(h.en); hints.replaceChildren(); $('#box').focus(); }}, highlight(String(h.en), unused), el('small',{}, String(h.vi||''))));
+    }
+    if (!hints.children.length) hints.append(el('div',{class:'note'},'Chưa có gợi ý, thử lại nhé.'));
+  }catch(e){ hints.replaceChildren(el('div',{class:'note warn'}, aiErr(e))); }
+  btn.disabled=false;
+});
+
+$('#finish').addEventListener('click', async ()=>{
+  if (!lesson.t) return;
+  if (!lesson.log.some(l=>l.startsWith('Learner: '))){ toast('Hãy nói ít nhất vài câu trước khi tổng kết.'); return; }
+  if (!aiReady()) return;
+  const btn=$('#finish'); btn.disabled=true;
+  const slot=el('div',{class:'card summary-card'}, el('span',{class:'typing'},'Đang tổng kết buổi học…'));
+  $('#chat').append(slot); slot.scrollIntoView({behavior:'smooth',block:'end'});
+  const ws=topicWords(lesson.t.id);
+  try{
+    const r = await sample.json(`You are an encouraging English speaking coach for Vietnamese learners. Evaluate ONLY the learner's lines in this practice conversation (CEFR ${S.level||'B1'}). Topic: ${lesson.t.name}. Target words: ${ws.map(w=>w.word).join(', ')}.
+
+${lesson.log.join('\n')}
+
+Reply with ONLY JSON: {"score":0-100,"summary_vi":"2-3 câu nhận xét chung bằng tiếng Việt","good_vi":["điểm làm tốt"],"fixes":[{"wrong":"learner's phrase","right":"better English","why_vi":"giải thích ngắn"}],"next_vi":"một gợi ý cụ thể cho lần luyện sau"}. At most 5 fixes, most important first.`, {modelTier:'default', cache:false});
+    const score=Math.max(0,Math.min(100,Number(r.score)||0));
+    const tp=S.topics[lesson.t.id]||{used:[],sessions:0};
+    tp.sessions=(tp.sessions||0)+1; tp.best=Math.max(tp.best||0, score); S.topics[lesson.t.id]=tp;
+    for (const w of ws){ if (lesson.used.has(w.word.toLowerCase()) && !S.cards[w.id]) S.cards[w.id]={b:1,d:Date.now()+DAY,n:1}; }
+    addXP(20); save();
+    slot.replaceChildren(
+      el('div',{class:'row between'}, el('h3',{},'Tổng kết buổi nói chuyện'), el('span',{class:'score-n'}, score)),
+      el('div',{}, String(r.summary_vi||'')),
+      el('div',{class:'counter'}, `Đã dùng ${lesson.used.size}/${ws.length} từ của bài · +20 XP`),
+      Array.isArray(r.good_vi)&&r.good_vi.length ? el('div',{}, el('b',{},'Làm tốt'), el('ul',{}, r.good_vi.slice(0,4).map(g=>el('li',{},String(g))))) : null,
+      Array.isArray(r.fixes)&&r.fixes.length ? el('div',{}, el('b',{},'Cần sửa'), el('ul',{}, r.fixes.slice(0,5).map(f=>el('li',{}, el('s',{},String(f.wrong||'')),' → ', el('b',{},String(f.right||'')), f.why_vi?el('div',{class:'counter',style:'font-family:var(--f-body)'},String(f.why_vi)):null)))) : null,
+      r.next_vi ? el('div',{class:'coach'}, el('b',{},'Lần sau: '), String(r.next_vi)) : null,
+      el('div',{class:'row'}, el('button',{class:'btn primary',onclick:()=>startLesson(lesson.t)},'Nói lại chủ đề này'), el('button',{class:'btn',onclick:()=>{ lesson.t=null; showTab('talk'); }},'Chọn chủ đề khác'))
+    );
+  }catch(e){ slot.replaceChildren(el('div',{class:'note warn'}, aiErr(e))); }
+  btn.disabled=false;
+});
+
+/* ---------- SPEAK ---------- */
+const sp = {topic:TOPICS[0].id, i:0, custom:null};
+const spSel=$('#sp-topic');
+for (const t of TOPICS) spSel.append(el('option',{value:t.id}, t.name));
+spSel.addEventListener('change', ()=>{ sp.topic=spSel.value; sp.i=0; sp.custom=null; renderPhrase(); });
+function phraseList(){ return topicWords(sp.topic).filter(w=>w.ex); }
+function curPhrase(){ if (sp.custom) return {en:sp.custom, hint:''}; const w=phraseList()[sp.i]; return w ? {en:w.ex, hint:w.word+' — '+w.vi} : {en:'',hint:''}; }
+const CONTR = {"can't":'can not',"cannot":'can not',"won't":'will not',"let's":'let us',"it's":'it is',"that's":'that is',"what's":'what is',"there's":'there is',"he's":'he is',"she's":'she is',"here's":'here is',"where's":'where is',"who's":'who is'};
+function tokens(s){
+  return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)
+    .flatMap(w=>{ w=w.replace(/^'+|'+$/g,''); if(!w) return []; if (CONTR[w]) return CONTR[w].split(' ');
+      return w.replace(/n't$/,' not').replace(/'re$/,' are').replace(/'ll$/,' will').replace(/'ve$/,' have').replace(/'d$/,' would').replace(/'m$/,' am').split(' '); });
+}
+function renderPhrase(marks){
+  const {en,hint} = curPhrase();
+  const box = $('#ph-text'); box.replaceChildren();
+  en.split(/\s+/).forEach((w,i)=>{ box.append(el('span',{class:'w'+(marks?(marks[i]?' hit':' miss'):'')}, w), ' '); });
+  $('#ph-vi').textContent = hint ? 'Từ trọng tâm: '+hint : '';
+  $('#ph-count').textContent = sp.custom ? 'Câu của bạn' : `${sp.i+1} / ${phraseList().length}`;
+  if (!marks){ $('#ph-heard').replaceChildren('Bạn nói: ', el('b',{},'—')); $('#ph-score').textContent='–'; $('#ph-meter').style.width='0'; }
+  $('#ph-prev').disabled = !!sp.custom; $('#ph-next').disabled = !!sp.custom;
+}
+function scorePhrase(heard){
+  const {en} = curPhrase();
+  const words = en.split(/\s+/);
+  const tgt = []; words.forEach((w,i)=>tokens(w).forEach(t=>tgt.push({t,i})));
+  const got = tokens(heard);
+  const n=tgt.length, m=got.length;
+  const dp = Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for (let a=n-1;a>=0;a--) for (let b=m-1;b>=0;b--) dp[a][b] = tgt[a].t===got[b] ? dp[a+1][b+1]+1 : Math.max(dp[a+1][b], dp[a][b+1]);
+  const hit = new Array(n).fill(false);
+  for (let a=0,b=0;a<n&&b<m;){ if (tgt[a].t===got[b]){ hit[a]=true; a++; b++; } else if (dp[a+1][b]>=dp[a][b+1]) a++; else b++; }
+  const marks = words.map((_,i)=>{ const idx=tgt.map((x,k)=>x.i===i?k:-1).filter(k=>k>=0); return idx.length===0 || idx.every(k=>hit[k]); });
+  const score = n ? Math.round(hit.filter(Boolean).length / n * 100) : 0;
+  renderPhrase(marks);
+  $('#ph-heard').replaceChildren('Bạn nói: ', el('b',{}, heard || '—'));
+  $('#ph-score').textContent = score + '%';
+  const meter=$('#ph-meter'); meter.style.width = score+'%';
+  meter.style.background = score>=85 ? 'var(--good)' : score>=60 ? 'var(--accent)' : 'var(--bad)';
+  addXP(Math.max(1, Math.round(score/20))); save();
+  toast(score>=90 ? 'Xuất sắc! Chuyển sang câu tiếp nhé.' : score>=70 ? 'Khá tốt! Luyện lại các từ màu đỏ.' : 'Nghe chậm một lần rồi thử lại nhé.');
+}
+$('#ph-prev').addEventListener('click', ()=>{ const L=phraseList().length; sp.i=(sp.i-1+L)%L; renderPhrase(); });
+$('#ph-next').addEventListener('click', ()=>{ sp.i=(sp.i+1)%phraseList().length; renderPhrase(); });
+$('#ph-listen').replaceChildren(icon('speaker'),'Nghe');
+$('#ph-slow').replaceChildren(icon('slow'),'Nghe chậm');
+$('#ph-listen').addEventListener('click', ()=>speak(curPhrase().en));
+$('#ph-slow').addEventListener('click', ()=>speak(curPhrase().en, true));
+$('#ph-use').addEventListener('click', ()=>{ const v=$('#ph-custom').value.trim(); if(!v){ $('#ph-custom').focus(); return; } sp.custom=v.slice(0,300); renderPhrase(); });
+const micSpeak = $('#mic-speak');
+micButtons.push({btn:micSpeak, label:'Nói theo'});
+let spHeard='';
+$('#sp-kb-go').addEventListener('click', ()=>{ const v=$('#sp-kb-input').value.trim(); if(!v){ $('#sp-kb-input').focus(); return; } scorePhrase(v); $('#sp-kb-input').value=''; });
+$('#sp-kb-input').addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); $('#sp-kb-go').click(); } });
+micSpeak.addEventListener('click', ()=> toggleMic({
+  btn: micSpeak, field:'#sp-kb-input',
+  begin(){ spHeard=''; renderPhrase(); $('#ph-heard').replaceChildren('Đang nghe… ', el('b',{},'')); },
+  partial(t){ $('#ph-heard').replaceChildren('Đang nghe… ', el('b',{}, (spHeard+' '+t).trim())); },
+  final(t){ spHeard += t; $('#ph-heard').replaceChildren('Đang nghe… ', el('b',{}, spHeard.trim())); },
+  end(){ if (spHeard.trim()) scorePhrase(spHeard.trim()); else $('#ph-heard').replaceChildren('Bạn nói: ', el('b',{},'(chưa nghe thấy gì, thử nói to và rõ hơn)')); }
+}));
+
+/* ---------- VOCAB ---------- */
+const INTERVALS = [0,1,2,4,8,16,32];
+let vmode='flash', vtopic='all', queue=[], qi=0, flipped=false;
+const vSel=$('#v-topic');
+function fillVTopics(){
+  vSel.replaceChildren(el('option',{value:'all'},'Tất cả chủ đề'));
+  for (const t of TOPICS) vSel.append(el('option',{value:t.id}, t.name));
+  vSel.append(el('option',{value:'mine'},'Từ của tôi'));
+  vSel.value=vtopic;
+}
+fillVTopics();
+vSel.addEventListener('change', ()=>{ vtopic=vSel.value; queue=[]; qi=0; quiz=null; renderVocab(); });
+function scope(){ return vtopic==='all' ? allWords() : topicWords(vtopic); }
+function dueWords(){ const now=Date.now(); return scope().filter(w=>S.cards[w.id] && S.cards[w.id].d<=now).sort((a,b)=>S.cards[a.id].d-S.cards[b.id].d); }
+function newWords(){ return scope().filter(w=>!S.cards[w.id]); }
+function buildQueue(){ queue = dueWords().concat(newWords().slice(0,10)); qi=0; flipped=false; }
+function grade(w, g){
+  const c = S.cards[w.id] ? {...S.cards[w.id]} : {b:0,d:0,n:0};
+  c.n=(c.n||0)+1;
+  if (g===0){ c.b=0; c.d=Date.now()+60000; queue.push(w); }
+  else if (g===1){ c.b=Math.max(1,c.b); c.d=Date.now()+DAY*Math.max(1,INTERVALS[c.b]/2); }
+  else { c.b=Math.min(6,c.b+1); c.d=Date.now()+DAY*INTERVALS[c.b]; }
+  S.cards[w.id]=c; addXP(g===2?3:1); save();
+  qi++; flipped=false; renderFlash(); renderSummary();
+}
+function renderSummary(){
+  $('#vs-due').textContent = dueWords().length;
+  $('#vs-new').textContent = newWords().length;
+  $('#vs-known').textContent = scope().filter(w=>status(w)==='known').length;
+}
+function renderFlash(){
+  const box=$('#vm-flash'); box.replaceChildren();
+  if (qi>=queue.length){
+    box.append(el('div',{class:'card empty'}, el('div',{style:'font-weight:700;color:var(--ink);font-size:18px'}, queue.length?'Xong lượt học này!':'Chưa có từ nào ở đây'),
+      el('div',{}, 'Quay lại sau để ôn từ đến hạn, hoặc học thêm 10 từ mới.'),
+      el('div',{class:'row',style:'justify-content:center'}, el('button',{class:'btn primary',onclick:()=>{ buildQueue(); renderFlash(); }},'Học tiếp'))));
+    return;
+  }
+  const w = queue[qi];
+  const isNew = !S.cards[w.id];
+  const card = el('div',{class:'card flash', role:'button', tabindex:'0', 'aria-label':'Lật thẻ'});
+  card.append(el('div',{class:'counter'}, `${qi+1} / ${queue.length} · ${isNew?'Từ mới':'Ôn tập'} · ${topicName(w.topic)}`));
+  card.append(el('div',{class:'word'}, w.word), w.type?el('div',{class:'type'}, w.type):null);
+  if (flipped){
+    card.append(el('div',{class:'mean'}, w.vi));
+    if (w.ex) card.append(el('div',{class:'ex'}, highlight(w.ex,[w.word])));
+  } else card.append(el('div',{class:'tap'},'Chạm vào thẻ để xem nghĩa'));
+  const flip = ()=>{ if(!flipped){ flipped=true; renderFlash(); } };
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } });
+  card.append(el('div',{class:'row',style:'justify-content:center'},
+    el('button',{class:'btn',onclick:e=>{ e.stopPropagation(); speak(w.word); }}, icon('speaker'),'Nghe từ'),
+    w.ex ? el('button',{class:'btn',onclick:e=>{ e.stopPropagation(); speak(w.ex); }}, icon('speaker'),'Nghe câu ví dụ') : null));
+  box.append(card);
+  if (flipped){
+    box.append(el('div',{class:'grades',style:'margin-top:10px'},
+      el('button',{class:'btn again',onclick:()=>grade(w,0)},'Chưa nhớ', el('small',{},'gặp lại ngay')),
+      el('button',{class:'btn',onclick:()=>grade(w,1)},'Mang máng', el('small',{},'ôn lại sớm')),
+      el('button',{class:'btn good',onclick:()=>grade(w,2)},'Đã nhớ', el('small',{},'giãn lịch ôn'))));
+  }
+}
+let quiz=null;
+function newQuiz(){
+  const pool = scope().length>=4 ? scope() : allWords();
+  const seen = pool.filter(w=>S.cards[w.id]);
+  const base = seen.length>=4 && Math.random()<0.6 ? seen : pool;
+  const w = base[Math.floor(Math.random()*base.length)];
+  const rev = Math.random()<0.4;
+  const others = shuffle(allWords().filter(x=>x.id!==w.id && x.vi!==w.vi && x.word.toLowerCase()!==w.word.toLowerCase() && (pool.length<8 || x.topic===w.topic || Math.random()<0.3))).slice(0,3);
+  quiz = {w, rev, opts: shuffle([w,...others]), answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  if (!quiz){ newQuiz(); return; }
+  const box=$('#vm-quiz'); box.replaceChildren();
+  const {w, rev, opts} = quiz;
+  const card = el('div',{class:'card'},
+    el('div',{class:'counter'}, (rev ? 'Chọn từ tiếng Anh đúng' : 'Chọn nghĩa đúng')+' · '+topicName(w.topic)),
+    el('div',{class:'row'}, el('div',{class:'phrase'}, rev ? w.vi : w.word), rev?null:speakBtn(w.word)));
+  const grid = el('div',{class:'opts'});
+  for (const o of opts){
+    const b = el('button',{class:'opt'}, rev ? o.word : o.vi);
+    b.addEventListener('click', ()=>{
+      if (quiz.answered) return; quiz.answered=true;
+      const right = o.id===w.id;
+      [...grid.children].forEach((btn,k)=>{ btn.disabled=true; if (opts[k].id===w.id) btn.classList.add('right'); });
+      if (!right) b.classList.add('wrong');
+      const c = S.cards[w.id] ? {...S.cards[w.id]} : {b:0,d:0,n:0};
+      if (right){ if (!S.cards[w.id]){ c.b=1; c.d=Date.now()+DAY; } addXP(2); }
+      else { c.b=0; c.d=Date.now(); }
+      c.n=(c.n||0)+1; S.cards[w.id]=c; save(); renderSummary();
+      card.append(el('div',{class:'fb '+(right?'ok':'err')}, el('b',{}, right?'Chính xác!':'Chưa đúng, từ này sẽ vào danh sách ôn.'),
+        el('div',{}, el('b',{}, w.word), ' — ', w.vi), w.ex?el('div',{style:'font-style:italic'}, w.ex):null));
+      card.append(el('div',{class:'row'}, el('button',{class:'btn primary',onclick:()=>newQuiz()},'Câu tiếp theo →')));
+      if (!rev) speak(w.word);
+    });
+    grid.append(b);
+  }
+  card.append(grid);
+  box.append(card);
+}
+function renderList(){
+  const items = scope();
+  const box=$('#word-list'); box.replaceChildren();
+  if (!items.length){ box.append(el('div',{class:'empty'}, 'Chưa có từ nào. Lưu từ trong phần Trò chuyện hoặc tạo từ mới bằng AI ở trên.')); return; }
+  const label = {new:'Mới', learning:'Đang học', known:'Đã thuộc'};
+  for (const w of items.slice(0,500)){
+    const st = status(w);
+    box.append(el('div',{class:'li'}, speakBtn(w.word),
+      el('div',{class:'main'}, el('div',{class:'w'}, w.word, w.type?el('small',{}, w.type):null), el('div',{class:'m'}, w.vi), w.ex?el('div',{class:'e'}, w.ex):null),
+      el('span',{class:'pill '+st}, label[st])));
+  }
+}
+$('#gen-btn').addEventListener('click', async ()=>{
+  let topic = $('#gen-topic').value.trim();
+  const target = TOPIC[vtopic] ? vtopic : 'mine';
+  if (!topic && TOPIC[vtopic]) topic = TOPIC[vtopic].name;
+  if (!topic){ $('#gen-topic').focus(); toast('Nhập chủ đề hoặc chọn một chủ đề ở trên.'); return; }
+  if (!aiReady()) return;
+  const btn=$('#gen-btn'); btn.disabled=true; btn.textContent='Đang tạo…';
+  const have = (TOPIC[vtopic] ? topicWords(vtopic) : allWords()).map(w=>w.word.toLowerCase());
+  try{
+    const arr = await sample.json(`Create 10 useful English words or short phrases about the topic "${topic.slice(0,100)}" for a Vietnamese adult learner at CEFR level ${S.level||'B1'}, focused on everyday speaking and work. Do not include any of these: ${have.slice(-200).join(', ')}.
+Reply with ONLY a JSON array: [{"word":"...","type":"n|v|adj|adv|phr v|phrase","meaning_vi":"short Vietnamese meaning","example":"one short natural example sentence"}]`, {modelTier:'quick', cache:false});
+    let added=0;
+    for (const x of (Array.isArray(arr)?arr:[])){
+      if (!x || !x.word) continue;
+      const word=String(x.word).trim().slice(0,60);
+      if (!word || allWords().some(w=>w.word.toLowerCase()===word.toLowerCase() && (w.topic===target || target==='mine'))) continue;
+      S.custom.push({id:'c:'+target+':'+word.toLowerCase(), word, type:String(x.type||'').slice(0,12), vi:String(x.meaning_vi||'').slice(0,120), ex:String(x.example||'').slice(0,200), topic:target});
+      added++;
+    }
+    save(); vtopic=target; vSel.value=target; renderVocab(); $('#gen-topic').value='';
+    toast(added ? `Đã thêm ${added} từ vào "${topicName(target)}". Chúng cũng sẽ xuất hiện trong bài trò chuyện.` : 'Không có từ mới nào được thêm.');
+  }catch(e){ toast(aiErr(e)); }
+  btn.disabled=false; btn.textContent='Tạo 10 từ';
+});
+for (const b of document.querySelectorAll('[data-vm]')) b.addEventListener('click', ()=>{
+  vmode=b.dataset.vm;
+  for (const x of document.querySelectorAll('[data-vm]')) x.setAttribute('aria-pressed', String(x===b));
+  renderVocab();
+});
+function renderVocab(){
+  renderSummary();
+  $('#gen-topic').placeholder = TOPIC[vtopic] ? `Để trống để thêm từ cho "${TOPIC[vtopic].name}", hoặc gõ chủ đề khác` : 'Chủ đề, ví dụ: ngân hàng, bóng đá, kế toán…';
+  $('#vm-flash').hidden = vmode!=='flash'; $('#vm-quiz').hidden = vmode!=='quiz'; $('#vm-list').hidden = vmode!=='list';
+  if (vmode==='flash'){ if (qi>=queue.length || !queue.length) buildQueue(); renderFlash(); }
+  if (vmode==='quiz') renderQuiz();
+  if (vmode==='list') renderList();
+}
+function refreshAll(){ renderStats(); levelSel.value=S.level||'B1'; if (curTab==='vocab') renderVocab(); if (curTab==='talk' && !lesson.t) renderTopics(); if (lesson.t) renderTargets(); }
+
+/* ---------- SETTINGS ---------- */
+const COST_NOTE = {
+  'claude-opus-5-5':'Ước tính khoảng 300–500 đồng cho mỗi lượt trò chuyện. Hiểu ý và sửa lỗi tốt nhất.',
+  'claude-sonnet-5-5':'Ước tính khoảng 150–250 đồng cho mỗi lượt trò chuyện.',
+  'claude-haiku-5-5':'Ước tính dưới 20 đồng cho mỗi lượt trò chuyện. Trả lời nhanh nhất.'
+};
+function renderAiSettings(){
+  const c=aiCfg();
+  $('#ai-key').value = c.key || '';
+  $('#ai-model').value = c.model || DEFAULT_MODEL;
+  $('#ai-cost').textContent = COST_NOTE[$('#ai-model').value] + ' Giá thực tế tuỳ độ dài cuộc nói chuyện.';
+  const st=$('#ai-status');
+  st.replaceChildren(c.key ? el('span',{class:'ok-text'},'Đã có API key trên máy này.') : el('span',{},'Chưa có API key.'));
+}
+$('#ai-model').addEventListener('change', ()=>{ const c=aiCfg(); c.model=$('#ai-model').value; saveAiCfg(c); renderAiSettings(); });
+$('#ai-key-show').addEventListener('click', ()=>{ const i=$('#ai-key'); const show=i.type==='password'; i.type=show?'text':'password'; $('#ai-key-show').textContent=show?'Ẩn':'Hiện'; });
+$('#ai-clear').addEventListener('click', ()=>{ const c=aiCfg(); delete c.key; saveAiCfg(c); refreshAi(); renderAiSettings(); toast('Đã xoá API key khỏi máy này.'); });
+$('#ai-save').addEventListener('click', async ()=>{
+  const key=$('#ai-key').value.trim();
+  if (!key){ $('#ai-key').focus(); toast('Dán API key vào ô trước.'); return; }
+  const c=aiCfg(); c.key=key; c.model=$('#ai-model').value; saveAiCfg(c); refreshAi();
+  const st=$('#ai-status'); const btn=$('#ai-save'); btn.disabled=true;
+  st.replaceChildren(el('span',{class:'typing'},'Đang kiểm tra kết nối…'));
+  try{
+    await callClaude('Reply with just the word: ready');
+    st.replaceChildren(el('span',{class:'ok-text'},'Kết nối thành công. Bạn có thể bắt đầu trò chuyện.'));
+  }catch(e){ st.replaceChildren(el('span',{class:'err-text'}, aiErr(e))); }
+  btn.disabled=false;
+});
+$('#bk-export').addEventListener('click', ()=>{
+  try{
+    const blob=new Blob([JSON.stringify({app:'noi-moi-ngay', savedAt:new Date().toISOString(), data:S}, null, 1)], {type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=el('a',{href:url, download:'noi-moi-ngay-sao-luu-'+today()+'.json'}); document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    toast('Đã tạo file sao lưu. Trên iPhone, chọn "Lưu vào Tệp".');
+  }catch(e){ toast('Không tạo được file sao lưu.'); }
+});
+$('#bk-import').addEventListener('change', async e=>{
+  const f=e.target.files && e.target.files[0]; if (!f) return;
+  try{
+    const j=JSON.parse(await f.text());
+    const d = j && j.data ? j.data : j;
+    if (!d || typeof d!=='object' || !('cards' in d)) throw 0;
+    S = normalize(d); save(); refreshAll(); toast('Đã khôi phục tiến độ.');
+  }catch(err){ toast('File này không phải file sao lưu của app.'); }
+  e.target.value='';
+});
+
+/* ---------- offline support ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+
+/* ---------- boot ---------- */
+refreshAi();
+renderAiSettings();
+renderTopics();
+renderPhrase();
+updateMicButtons();
+renderStats();
+</script>
+</body>
+</html>
