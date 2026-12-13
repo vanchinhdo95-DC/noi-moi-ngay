@@ -1327,32 +1327,46 @@ function pickVoice(){
   }catch(e){}
 }
 try{ if (window.speechSynthesis){ pickVoice(); window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } }catch(e){}
-/* iPhone only lets a page speak after a tap has spoken once: unlock on the first touch */
-let ttsUnlocked=false;
+/* iPhone Safari quirks handled here:
+   - speech must start inside the tap, so the phone's own voice is used first on iPhone;
+   - calling cancel() and speak() in the same tick drops the new sentence, so cancel only when something is playing and speak a moment later;
+   - a paused engine (after the app was in the background) needs resume(). */
+let lastUtter=null, speakTimer=null, startCheck=null;
+/* Unlock speech on the first tap so replies can be read aloud automatically later (iPhone blocks speech that does not start from a tap until then). */
 function unlockSpeech(){
-  if (ttsUnlocked || !window.speechSynthesis) return; ttsUnlocked=true;
-  try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; window.speechSynthesis.speak(u); }catch(e){}
+  try{ const ss=window.speechSynthesis; if (!ss || ss.speaking || ss.pending) return; const u=new SpeechSynthesisUtterance(' '); u.volume=0; ss.speak(u); }catch(e){}
 }
-document.addEventListener('touchend', unlockSpeech, {once:true, passive:true});
-document.addEventListener('click', unlockSpeech, {once:true});
+document.addEventListener('touchend', unlockSpeech, {once:true, passive:true, capture:true});
 function browserSpeak(text, slow){
-  try{
-    const ss=window.speechSynthesis; if(!ss){ toast('Thiết bị này không đọc được âm thanh.'); return; }
-    ss.cancel();
-    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=slow?0.7:0.95;
-    if (!enVoice) pickVoice();
-    if (enVoice) u.voice=enVoice;
-    ss.speak(u);
-  }catch(e){ toast('Thiết bị này không đọc được âm thanh.'); }
+  const ss=window.speechSynthesis;
+  if (!ss || typeof SpeechSynthesisUtterance==='undefined'){ toast('Thiết bị này không đọc được âm thanh.'); return false; }
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=slow?0.7:0.95; u.volume=1;
+  if (!enVoice) pickVoice();
+  if (enVoice) u.voice=enVoice;
+  lastUtter=u; // keep a reference: Safari can drop utterances that get garbage-collected
+  clearTimeout(speakTimer); clearTimeout(startCheck);
+  let started=false;
+  u.onstart=()=>{ started=true; };
+  u.onerror=e=>{ if (e && e.error!=='interrupted' && e.error!=='canceled') toast('iPhone chưa phát được tiếng. Kiểm tra nút im lặng và âm lượng.'); };
+  const go=()=>{
+    try{ ss.resume(); ss.speak(u); }catch(e){ toast('Thiết bị này không đọc được âm thanh.'); return; }
+    startCheck=setTimeout(()=>{ if (!started && lastUtter===u) toast('Chưa nghe thấy tiếng? Gạt nút im lặng ở cạnh iPhone sang có chuông và tăng âm lượng.'); }, 2500);
+  };
+  if (ss.speaking || ss.pending){ ss.cancel(); speakTimer=setTimeout(go, 120); }
+  else go();
+  return true;
 }
 async function speak(text, slow){
-  if (!tts){ browserSpeak(text, slow); return; }
+  text=String(text||'').trim(); if (!text) return;
+  if (isIOS || !tts){ if (browserSpeak(text, slow)) return; }
+  if (!tts) return;
   try{ await tts.speak(text, {language:'en', rate: slow?0.75:1}); }
   catch(e){
     const code=e&&e.code;
     if (code==='busy') toast('Đang thu âm, hãy dừng micro trước khi nghe.');
     else if (code==='rate_limited') toast('Đọc nhiều quá, đợi vài giây nhé.');
-    else if (['not_granted','unavailable','capability_disabled','capability_removed','not_declared'].includes(code)){ tts=null; browserSpeak(text, slow); }
+    else if (code!=='viewer_stopped' && code!=='stopped'){ tts=null; browserSpeak(text, slow); }
   }
 }
 function speakBtn(text, label){ return el('button',{class:'icon-btn',title:label||'Nghe','aria-label':label||'Nghe',onclick:e=>{ e.stopPropagation(); speak(text); }}, icon('speaker')); }
