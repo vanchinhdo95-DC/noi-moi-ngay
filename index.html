@@ -305,6 +305,7 @@ img{max-width:100%}
         <input type="text" id="sp-kb-input" placeholder="Bấm micro trên bàn phím và đọc câu trên…" style="flex:1;min-width:180px" autocomplete="off" autocapitalize="off">
         <button class="btn" id="sp-kb-go">Chấm điểm</button>
       </div>
+      <div class="note" id="sp-kb-note" hidden></div>
       <div class="heard" id="ph-heard">Bạn nói: <b>—</b></div>
       <div class="score"><span class="n" id="ph-score">–</span><div class="meter"><i id="ph-meter"></i></div></div>
     </div>
@@ -1395,27 +1396,50 @@ function micMsg(code){
 /* Fallback 1: the browser's own speech recognition (Safari on iPhone, Chrome on Android).
    Fallback 2: the phone keyboard's dictation key, typing into a text field. */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec=null, recBlocked=false, pendingSend=false;
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const MIC_KEY='noi-moi-ngay-mic';
+let rec=null, pendingSend=false;
+/* Remember on this device when the browser's speech recognition does not work, so the mic button goes straight to keyboard dictation next time. */
+let recBlocked = (()=>{ try{ return localStorage.getItem(MIC_KEY)==='keyboard'; }catch(e){ return false; } })();
+function blockRec(){ recBlocked=true; try{ localStorage.setItem(MIC_KEY,'keyboard'); }catch(e){} }
+function keyboardGuide(){
+  const steps = isIOS
+    ? ['Chạm vào ô nhập chữ để mở bàn phím.',
+       'Bấm biểu tượng quả địa cầu để chuyển sang bàn phím English.',
+       'Bấm biểu tượng micro ở góc dưới bên phải màn hình (dưới bàn phím) rồi nói.',
+       'Nói xong chạm vào bàn phím để dừng, rồi bấm Gửi.']
+    : ['Chạm vào ô nhập chữ để mở bàn phím.',
+       'Chuyển bàn phím sang English.',
+       'Bấm biểu tượng micro trên bàn phím rồi nói.',
+       'Nói xong bấm Gửi.'];
+  return el('div',{}, el('b',{}, isIOS ? 'Nói bằng micro của iPhone:' : 'Nói bằng micro của bàn phím:'),
+    el('ol',{class:'steps',style:'margin:6px 0 0'}, steps.map(s=>el('li',{},s))),
+    isIOS ? el('div',{style:'margin-top:6px'}, 'Không thấy micro trên bàn phím? Bật tại Cài đặt → Cài đặt chung → Bàn phím → Bật đọc chính tả. Thêm bàn phím English tại Cài đặt → Cài đặt chung → Bàn phím → Bàn phím → Thêm bàn phím mới.') : null,
+    el('div',{class:'row',style:'margin-top:8px'}, el('button',{class:'btn small',type:'button',onclick:()=>{ recBlocked=false; try{ localStorage.removeItem(MIC_KEY); }catch(e){} toast('Lần tới bấm micro, app sẽ thử lại micro trong app.'); }},'Thử lại micro trong app')));
+}
 function keyboardMode(target){
   const field = target && target.field ? $(target.field) : null;
-  const n=$('#mic-note'); n.hidden=false;
-  n.textContent = isIOS
-    ? 'Trên iPhone: chạm vào ô nhập, bấm biểu tượng micro ở góc dưới bàn phím để nói (bàn phím English), nói xong bấm Gửi.'
-    : 'Chạm vào ô nhập rồi bấm micro trên bàn phím điện thoại để nói (bàn phím English), nói xong bấm Gửi.';
-  if (target && target.btn===micSpeak) $('#sp-kb').hidden=false;
+  const onSpeak = target && target.btn===micSpeak;
+  const n = onSpeak ? $('#sp-kb-note') : $('#mic-note');
+  n.hidden=false; n.replaceChildren(keyboardGuide());
+  if (onSpeak) $('#sp-kb').hidden=false;
   if (field){ field.focus(); }
-  toast(isIOS ? 'Bấm micro trên bàn phím iPhone để nói' : 'Bấm micro trên bàn phím để nói');
+  toast(isIOS ? 'Dùng micro trên bàn phím iPhone để nói' : 'Dùng micro trên bàn phím để nói');
 }
 function nativeToggle(target){
   if (rec){ try{ rec.stop(); }catch(e){} return; }
   if (!SR || recBlocked){ keyboardMode(target); return; }
-  let r; try{ r=new SR(); }catch(e){ recBlocked=true; keyboardMode(target); return; }
+  let r; try{ r=new SR(); }catch(e){ blockRec(); keyboardMode(target); return; }
   rec=r; r.lang='en-US'; r.interimResults=true; r.continuous=!isIOS; r.maxAlternatives=1;
   micTarget=target; micState='starting'; target.begin && target.begin(); updateMicButtons();
-  let said='', interim='', endReason='stopped';
-  r.onstart=()=>{ micState='listening'; updateMicButtons(); };
+  let said='', interim='', endReason='stopped', heard=false, finished=false, forced=null;
+  /* Some browsers (Safari inside an installed web app or a frame) block recognition silently: it never starts, or listens but never returns words. */
+  const force = why => { if (finished || forced) return; forced=why; try{ r.abort(); }catch(e){} setTimeout(()=>finish(), 1200); };
+  const startTimer = setTimeout(()=>{ if (micState!=='listening') force('blocked'); }, 4000);
+  const silentTimer = setTimeout(()=>{ if (!heard) force('silent'); }, 12000);
+  r.onstart=()=>{ clearTimeout(startTimer); micState='listening'; updateMicButtons(); };
   r.onresult=e=>{
+    heard=true;
     interim='';
     for (let i=e.resultIndex;i<e.results.length;i++){
       const res=e.results[i], t=res[0].transcript.trim();
@@ -1425,16 +1449,24 @@ function nativeToggle(target){
     }
     target.partial && target.partial(interim);
   };
-  r.onerror=e=>{ if (['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ recBlocked=true; endReason='blocked'; } else if (e.error==='aborted') endReason='hidden'; else if (e.error!=='no-speech') endReason='upstream_error'; };
-  r.onend=()=>{
+  r.onerror=e=>{ if (['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ endReason='blocked'; } else if (e.error==='aborted') endReason='hidden'; else if (e.error==='no-speech') heard=true; else endReason='upstream_error'; };
+  function finish(){
+    if (finished) return; finished=true;
+    clearTimeout(startTimer); clearTimeout(silentTimer);
     if (interim && target.final){ target.final((said?' ':'')+interim); said+=' '+interim; interim=''; }
-    rec=null; micState='idle'; const t=micTarget; micTarget=null; updateMicButtons();
-    if (endReason==='blocked'){ keyboardMode(t); return; }
-    if (endReason==='upstream_error') toast('Micro gặp lỗi, thử lại nhé.');
-    t && t.end && t.end(endReason==='stopped' ? 'stopped' : endReason);
+    rec=null; micState='idle'; micTarget=null; updateMicButtons();
+    const why = forced || endReason;
+    if (why==='blocked' || (why==='silent' && !said.trim())){
+      blockRec();
+      target.end && target.end('hidden');
+      keyboardMode(target); return;
+    }
+    if (why==='upstream_error') toast('Micro gặp lỗi, thử lại nhé.');
+    target.end && target.end(why==='stopped' || why==='silent' ? 'stopped' : why);
     if (pendingSend){ pendingSend=false; send(); }
-  };
-  try{ r.start(); }catch(e){ rec=null; recBlocked=true; micState='idle'; micTarget=null; updateMicButtons(); keyboardMode(target); }
+  }
+  r.onend=()=>finish();
+  try{ r.start(); }catch(e){ clearTimeout(startTimer); clearTimeout(silentTimer); finished=true; rec=null; micState='idle'; micTarget=null; updateMicButtons(); blockRec(); keyboardMode(target); }
 }
 function stopAllMic(){ if (dict && dict.active()) dict.stop().catch(()=>{}); if (rec) try{ rec.abort(); }catch(e){} }
 function toggleMic(target){
