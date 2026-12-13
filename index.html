@@ -1482,12 +1482,127 @@ function nativeToggle(target){
   r.onend=()=>finish();
   try{ r.start(); }catch(e){ clearTimeout(startTimer); clearTimeout(silentTimer); finished=true; rec=null; micState='idle'; micTarget=null; updateMicButtons(); blockRec(); keyboardMode(target); }
 }
-function stopAllMic(){ if (dict && dict.active()) dict.stop().catch(()=>{}); if (rec) try{ rec.abort(); }catch(e){} }
+/* Phone-mic path (used on iPhone, and wherever the browser's speech recognition is blocked):
+   record with the phone's microphone, then turn the English speech into text on the phone itself
+   with Whisper tiny (transformers.js). Free; the ~40 MB model downloads once and is then cached for offline use. */
+const ASR_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+const canWhisper = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.WebAssembly);
+let asrPromise=null, wRec=null, wTarget=null, wAbort=false;
+function micStatus(target, text){
+  if (target && target.btn===micSpeak){ if (text) $('#ph-heard').replaceChildren(text); }
+  else $('#mic-status').textContent = text;
+}
+function loadASR(){
+  if (!asrPromise){
+    asrPromise = (async ()=>{
+      const T = await import(ASR_LIB);
+      T.env.allowLocalModels = false;
+      const files = {};
+      return T.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
+        dtype: 'q8',
+        progress_callback: p => {
+          if (p && p.status==='progress' && p.total){
+            files[p.file] = [p.loaded, p.total];
+            const v = Object.values(files), l = v.reduce((a,b)=>a+b[0],0), t = v.reduce((a,b)=>a+b[1],0);
+            micStatus(wTarget, 'Đang tải bộ nghe giọng nói lần đầu: ' + Math.round(l/t*100) + '% (khoảng 40 MB, chỉ tải một lần)');
+          }
+        }
+      });
+    })();
+    asrPromise.catch(()=>{ asrPromise=null; });
+  }
+  return asrPromise;
+}
+async function to16k(blob){
+  const buf = await blob.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  try{
+    const ctx = new AC({sampleRate:16000});
+    const a = await ctx.decodeAudioData(buf.slice(0));
+    try{ ctx.close(); }catch(e){}
+    return a.getChannelData(0);
+  }catch(e){
+    const ctx = new AC();
+    const a = await new Promise((ok,bad)=>ctx.decodeAudioData(buf.slice(0), ok, bad));
+    try{ ctx.close(); }catch(e2){}
+    const off = new OfflineAudioContext(1, Math.ceil(a.duration*16000), 16000);
+    const src = off.createBufferSource(); src.buffer = a; src.connect(off.destination); src.start();
+    return (await off.startRendering()).getChannelData(0);
+  }
+}
+function whisperToggle(target){
+  if (wRec){ try{ wRec.stop(); }catch(e){} return; }
+  if (micState!=='idle') return;
+  wTarget=target; wAbort=false; micTarget=target; micState='starting'; target.begin && target.begin(); updateMicButtons();
+  micStatus(target, 'Đang mở micro…');
+  // Create the level meter inside the tap: iPhone only runs audio contexts started from a tap.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ac=null; try{ ac = new AC(); ac.resume && ac.resume(); }catch(e){}
+  const fail = (msg, keyboard) => {
+    try{ ac && ac.close(); }catch(e){}
+    micState='idle'; micTarget=null; updateMicButtons(); micStatus(target,'');
+    target.end && target.end('hidden');
+    if (msg) toast(msg);
+    if (keyboard) keyboardMode(target);
+  };
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}}).then(stream=>{
+    loadASR().catch(()=>{}); // start the one-time download while the learner speaks
+    const mime = ['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    let mr; try{ mr = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined); }
+    catch(e){ stream.getTracks().forEach(t=>t.stop()); fail('Thiết bị này không ghi âm được.', true); return; }
+    const chunks=[]; mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    // Stop by itself after ~1.5 s of silence once the learner has spoken (max 30 s).
+    let raf=0, spoke=false, quietSince=0; const t0=Date.now();
+    if (ac){
+      try{
+        const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+        const buf = new Float32Array(an.fftSize);
+        const tick = () => {
+          if (mr.state!=='recording') return;
+          an.getFloatTimeDomainData(buf); let s=0; for (let i=0;i<buf.length;i++) s+=buf[i]*buf[i];
+          const rms = Math.sqrt(s/buf.length), now = Date.now();
+          if (rms > 0.02){ spoke=true; quietSince=0; }
+          else if (spoke){ if (!quietSince) quietSince=now; else if (now-quietSince > 1500){ mr.stop(); return; } }
+          if (now-t0 > 30000){ mr.stop(); return; }
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }catch(e){}
+    }
+    mr.onstop = async () => {
+      wRec=null; cancelAnimationFrame(raf); stream.getTracks().forEach(t=>t.stop()); try{ ac && ac.close(); }catch(e){}
+      if (wAbort){ micState='idle'; micTarget=null; updateMicButtons(); micStatus(target,''); return; }
+      micState='starting'; updateMicButtons(); micStatus(target, 'Đang nhận dạng giọng nói…');
+      try{
+        if (!chunks.length) throw {code:'nothing'};
+        const pcm = await to16k(new Blob(chunks, {type: mr.mimeType || mime || 'audio/mp4'}));
+        if (pcm.length < 16000*0.3) throw {code:'nothing'};
+        const asr = await loadASR();
+        micStatus(target, 'Đang nhận dạng giọng nói…');
+        const out = await asr(pcm);
+        const text = String(out && out.text || '').replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+        if (!text) throw {code:'nothing'};
+        micState='idle'; micTarget=null; updateMicButtons(); micStatus(target,'');
+        target.final && target.final(text);
+        target.end && target.end('stopped');
+      }catch(e){
+        if (e && e.code==='nothing') fail('Chưa nghe rõ. Bấm micro, nói to và rõ hơn nhé.');
+        else fail('Chưa nhận dạng được. Lần đầu cần có mạng để tải bộ nghe giọng nói (40 MB). Kiểm tra mạng rồi thử lại.');
+      }
+    };
+    mr.start(); wRec=mr; micState='listening'; updateMicButtons();
+    micStatus(target, 'Đang nghe… nói xong app tự dừng, hoặc bấm nút đỏ');
+  }).catch(()=>{
+    fail(isIOS ? 'iPhone chưa cho app dùng micro. Vào Cài đặt → Safari → Micro, chọn Cho phép, rồi mở lại app.' : 'Chưa được phép dùng micro.', true);
+  });
+}
+function stopAllMic(){ if (dict && dict.active()) dict.stop().catch(()=>{}); if (rec) try{ rec.abort(); }catch(e){} if (wRec){ wAbort=true; try{ wRec.stop(); }catch(e){} } }
 function toggleMic(target){
-  if (dict===undefined && !SR){ toast('Micro đang khởi động, thử lại sau giây lát.'); return; }
   if (!dict){
     try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
-    nativeToggle(target); return;
+    if (wRec || (canWhisper && (isIOS || !SR || recBlocked))) whisperToggle(target);
+    else nativeToggle(target);
+    return;
   }
   if (dict.active()){ dict.stop().catch(()=>{}); return; }
   try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
