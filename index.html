@@ -376,6 +376,12 @@ img{max-width:100%}
       <div id="ai-status" class="counter" style="font-family:var(--f-body)"></div>
     </div>
     <div class="card">
+      <h3>Kiểm tra micro</h3>
+      <p style="margin:0">Bấm nút, khi thấy dòng <b>"Hãy nói: hello, how are you"</b> thì nói to câu đó. App kiểm tra từng bước và cho biết bước nào bị lỗi. Chụp màn hình kết quả gửi cho người hỗ trợ nếu cần.</p>
+      <div class="row"><button class="btn primary" id="diag-btn" type="button">Kiểm tra micro</button></div>
+      <ol class="steps" id="diag-out" style="font-size:13.5px"></ol>
+    </div>
+    <div class="card">
       <h3>Cài lên iPhone</h3>
       <ol class="steps">
         <li>Mở địa chỉ của app bằng <b>Safari</b>.</li>
@@ -1489,6 +1495,7 @@ const ASR_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
 const canWhisper = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.WebAssembly);
 let asrPromise=null, wRec=null, wTarget=null, wAbort=false;
 function micStatus(target, text){
+  if (target && target.diag){ const d=target.diag.querySelector('.counter'); if (d && text) d.textContent=text; return; }
   if (target && target.btn===micSpeak){ if (text) $('#ph-heard').replaceChildren(text); }
   else $('#mic-status').textContent = text;
 }
@@ -1587,13 +1594,13 @@ function whisperToggle(target){
         target.end && target.end('stopped');
       }catch(e){
         if (e && e.code==='nothing') fail('Chưa nghe rõ. Bấm micro, nói to và rõ hơn nhé.');
-        else fail('Chưa nhận dạng được. Lần đầu cần có mạng để tải bộ nghe giọng nói (40 MB). Kiểm tra mạng rồi thử lại.');
+        else fail('Chưa nhận dạng được (' + ((e && (e.message || e.name)) || 'lỗi không rõ') + '). Thử tab Cài đặt → Kiểm tra micro để xem chi tiết.');
       }
     };
     mr.start(); wRec=mr; micState='listening'; updateMicButtons();
     micStatus(target, 'Đang nghe… nói xong app tự dừng, hoặc bấm nút đỏ');
-  }).catch(()=>{
-    fail(isIOS ? 'iPhone chưa cho app dùng micro. Vào Cài đặt → Safari → Micro, chọn Cho phép, rồi mở lại app.' : 'Chưa được phép dùng micro.', true);
+  }).catch(e=>{
+    fail((isIOS ? 'iPhone chưa cho app dùng micro. Vào Cài đặt → Safari → Micro, chọn Cho phép, rồi mở lại app.' : 'Chưa được phép dùng micro.') + ' (' + ((e && e.name) || 'lỗi') + ')', true);
   });
 }
 function stopAllMic(){ if (dict && dict.active()) dict.stop().catch(()=>{}); if (rec) try{ rec.abort(); }catch(e){} if (wRec){ wAbort=true; try{ wRec.stop(); }catch(e){} } }
@@ -2177,6 +2184,52 @@ $('#bk-import').addEventListener('change', async e=>{
     S = normalize(d); save(); refreshAll(); toast('Đã khôi phục tiến độ.');
   }catch(err){ toast('File này không phải file sao lưu của app.'); }
   e.target.value='';
+});
+
+/* ---------- mic self-test (Settings) ---------- */
+$('#diag-btn').addEventListener('click', ()=>{
+  const out=$('#diag-out'); out.replaceChildren();
+  const btn=$('#diag-btn'); btn.disabled=true;
+  const line=(ok, label, detail)=>{ const li=el('li',{}, el('span',{class: ok===true?'ok-text':ok===false?'err-text':''}, (ok===true?'✓ ':ok===false?'✗ ':'… ')+label), detail?el('div',{class:'counter',style:'font-family:var(--f-body);overflow-wrap:anywhere'}, String(detail)):null); out.append(li); return li; };
+  const msg=e=>(e && (e.name ? e.name+': ' : '') + (e.message || e.code || e)) || 'không rõ';
+  const ua=navigator.userAgent, iosv=(ua.match(/OS (\d+)_(\d+)/)||[]).slice(1).join('.');
+  line(null, 'Thiết bị', (isIOS?'iPhone/iPad iOS '+(iosv||'?'):'Không phải iPhone')+' · '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?'mở từ màn hình chính':'mở trong trình duyệt')+' · bản app: whisper-1');
+  line(!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia), 'Trình duyệt hỗ trợ micro');
+  line(!!window.MediaRecorder, 'Trình duyệt hỗ trợ ghi âm', window.MediaRecorder ? ['audio/mp4','audio/webm'].filter(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)).join(', ')||'không có định dạng' : '');
+  line(!!window.WebAssembly, 'Trình duyệt chạy được bộ nghe giọng nói (WebAssembly)');
+  const AC=window.AudioContext||window.webkitAudioContext; let ac=null; try{ ac=new AC(); ac.resume&&ac.resume(); }catch(e){}
+  (async()=>{
+    let stream;
+    try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); line(true,'Được phép dùng micro'); }
+    catch(e){ line(false,'Được phép dùng micro', msg(e)+' → Vào Cài đặt iPhone → Safari → Micro, chọn Cho phép'); btn.disabled=false; return; }
+    const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+    let mr; try{ mr=new MediaRecorder(stream, mime?{mimeType:mime}:undefined); }catch(e){ line(false,'Bắt đầu ghi âm', msg(e)); stream.getTracks().forEach(t=>t.stop()); btn.disabled=false; return; }
+    const chunks=[]; mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+    let peak=0, raf=0;
+    try{ const an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an); const b=new Float32Array(1024);
+      const tick=()=>{ an.getFloatTimeDomainData(b); for(let i=0;i<b.length;i++) peak=Math.max(peak,Math.abs(b[i])); raf=requestAnimationFrame(tick); }; tick(); }catch(e){}
+    const say=line(null,'Hãy nói: hello, how are you', 'Đang ghi âm 4 giây…');
+    mr.start();
+    await new Promise(r=>setTimeout(r,4000));
+    await new Promise(r=>{ mr.onstop=r; mr.stop(); });
+    cancelAnimationFrame(raf); stream.getTracks().forEach(t=>t.stop()); try{ ac&&ac.close(); }catch(e){}
+    const size=chunks.reduce((a,c)=>a+c.size,0);
+    say.remove();
+    line(size>0,'Ghi âm', size+' byte · định dạng '+(mr.mimeType||mime||'?')+' · độ lớn tiếng '+(peak? Math.round(peak*100)+'%' : 'không đo được'));
+    if (!size){ btn.disabled=false; return; }
+    let pcm;
+    try{ pcm=await to16k(new Blob(chunks,{type:mr.mimeType||mime||'audio/mp4'})); line(true,'Đọc file ghi âm', (pcm.length/16000).toFixed(1)+' giây'); }
+    catch(e){ line(false,'Đọc file ghi âm', msg(e)); btn.disabled=false; return; }
+    const ld=line(null,'Tải bộ nghe giọng nói','Đang tải… (lần đầu khoảng 40 MB)');
+    wTarget={diag:ld};
+    let asr; const t0=performance.now();
+    try{ asr=await loadASR(); ld.remove(); line(true,'Tải bộ nghe giọng nói', Math.round((performance.now()-t0)/1000)+' giây'); }
+    catch(e){ ld.remove(); line(false,'Tải bộ nghe giọng nói', msg(e)); btn.disabled=false; return; }
+    const rn=line(null,'Nhận dạng giọng nói','Đang chạy…'); const t1=performance.now();
+    try{ const r=await asr(pcm); rn.remove(); const text=String(r&&r.text||'').trim(); line(!!text,'Nhận dạng giọng nói', '"'+text+'" · '+((performance.now()-t1)/1000).toFixed(1)+' giây'); }
+    catch(e){ rn.remove(); line(false,'Nhận dạng giọng nói', msg(e)); }
+    btn.disabled=false;
+  })();
 });
 
 /* ---------- offline support ---------- */
